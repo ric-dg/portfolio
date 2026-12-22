@@ -237,6 +237,13 @@
 			>Covered on ABS-CBN's Bandila</a
 		>.
 	</p>
+	<p class="dim">
+		When CentOS 8 reached its early end of life, I moved our Seaversity / PCI servers to
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
+		<a href="https://rockylinux.org/" target="_blank" rel="noopener noreferrer">Rocky Linux</a> at its
+		2021 launch, and sat in on the Rocky Linux Testing Team's meetings in 2021-22 to learn how a distribution
+		gets tested and released.
+	</p>
 </Section>
 
 <Section id="work" heading="work">
