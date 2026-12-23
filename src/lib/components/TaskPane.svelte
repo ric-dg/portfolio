@@ -18,10 +18,10 @@
 		<details open>
 			<summary>Other places</summary>
 			<ul>
-				<!-- eslint-disable svelte/no-navigation-without-resolve -- external sites and a static file -->
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- external sites -->
 				<li><a href={site.github}>GitHub</a></li>
 				<li><a href={site.linkedin}>LinkedIn</a></li>
-				<li><a href={site.cv} download>Curriculum vitae (PDF)</a></li>
+				<li><a href={site.cv}>Curriculum vitae (PDF)</a></li>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</ul>
 		</details>

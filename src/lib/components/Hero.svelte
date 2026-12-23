@@ -46,8 +46,8 @@
 			</p>
 			<p class="actions">
 				<a class="button" href="#work">See my work</a>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static file, not a route -->
-				<a class="button" href={site.cv} download>Download CV</a>
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL -->
+				<a class="button" href={site.cv}>Download CV</a>
 			</p>
 		</div>
 

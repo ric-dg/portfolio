@@ -23,9 +23,9 @@ All content except the About text lives in `src/lib/data/`:
 
 The About text is in `src/routes/+page.svelte`.
 
-The CV is edited in Google Docs, not here. `cv` in `site.ts` is its link; with
-`https://docs.google.com/document/d/<ID>/export?format=pdf` visitors always download the latest
-version, with no rebuild.
+The CV is a PDF on Google Drive, not in this repo. To update it, open the file in Drive, choose
+**File information > Manage versions > Upload new version**. The link stays the same, so the site
+needs no rebuild. The link itself is `cv` in `site.ts`; `static/_redirects` points the old address to it.
 
 To add a screenshot, put an NDA-safe PNG in `src/lib/assets/projects/` and import it in
 `projects.ts` with `?w=1280;640&enhanced`. The build makes the AVIF and WebP sizes.

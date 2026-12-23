@@ -55,7 +55,7 @@
 <div class="explorer">
 	<TaskPane />
 	<main>
-		<!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs and a static file -->
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs -->
 		<Section id="about" heading="About">
 			<div class="prose">
 				<p>
@@ -144,7 +144,7 @@
 				<button id="copy" class="button" type="button" hidden> Copy email </button>
 				<a class="button" href={site.linkedin}>LinkedIn</a>
 				<a class="button" href={site.github}>GitHub</a>
-				<a class="button" href={site.cv} download>Download CV</a>
+				<a class="button" href={site.cv}>Download CV</a>
 				<span id="copied" role="status"></span>
 			</p>
 		</Section>
