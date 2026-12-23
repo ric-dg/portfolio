@@ -1,18 +1,35 @@
+import type { Picture } from '@sveltejs/enhanced-img';
+
 export interface Project {
 	title: string;
-	summary: string;
+	/** Company the work was done for. Omitted on personal projects. */
+	org?: string;
 	role: string;
+	summary: string;
 	stack: string[];
-	/** Paths under /static. Omitted while there's nothing to show yet - ProjectCard renders a labeled placeholder instead, never a blank slot. */
-	images?: string[];
+	/** Shown as a full card instead of a row in the details list. */
+	featured?: boolean;
+	/** NDA-safe screenshot, imported with `?w=1280;640&enhanced`. */
+	image?: Picture;
 	link?: string;
-	/** Same underlying product deployed for multiple organizations - named here instead of as separate cards. */
+	/** Organizations running their own deployment of the same product. */
 	variants?: string[];
-	/**
-	 * Overrides ProjectCard's auto-derived no-image label (confidential /
-	 * no screenshot yet / see link below) for a case that doesn't fit any of
-	 * those - e.g. a real client project whose live site has since gone
-	 * offline, which isn't a confidentiality gap.
-	 */
-	noImageLabel?: string;
+	/** Short status line, e.g. a client site that has since gone offline. */
+	note?: string;
+	/** Still being built: gets the "under construction" sign. */
+	wip?: boolean;
+}
+
+export interface Job {
+	org: string;
+	role: string;
+	/** Display dates, e.g. "Jun 2025 – now". */
+	period: string;
+	summary: string;
+	current?: boolean;
+}
+
+export interface SkillGroup {
+	name: string;
+	items: string[];
 }

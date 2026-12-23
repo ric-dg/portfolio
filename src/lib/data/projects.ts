@@ -1,0 +1,165 @@
+import type { Project } from '$lib/types';
+import enrollmentSystem from '$lib/assets/projects/enrollment-system.png?w=1280;640&enhanced';
+import aumDashboard from '$lib/assets/projects/aum-dashboard.png?w=1280;640&enhanced';
+import homenvrStatus from '$lib/assets/projects/homenvr-status.png?w=1280;640&enhanced';
+
+// Client work and personal projects stay in separate lists so hobby projects
+// never dilute the professional track record. `featured` decides which ones get
+// a full card; the rest are rows in the details list. Order here = order on page.
+export const workProjects: Project[] = [
+	{
+		title: 'KargaX — legacy-to-automated logistics platform',
+		featured: true,
+		org: 'KargaX',
+		role: 'Head of Product, full-stack',
+		summary:
+			'Own the product roadmap moving trucking and logistics operations off fragmented spreadsheet workflows onto a scalable, automated system – reporting, SLA tracking, and account management, end to end.',
+		stack: ['SvelteKit', 'NestJS', 'PostgreSQL']
+	},
+	{
+		title: 'LG OTA Platform — AWS cloud migration & CI/CD',
+		featured: true,
+		org: 'IFELSE',
+		role: 'DevOps + Cloud',
+		summary:
+			'Co-authored the planning and migration of LG’s OTA platform AWS infrastructure to IFELSE’s account – re-provisioned ECS clusters, tightened IAM policies, and overhauled build pipelines for faster, more reliable deployments.',
+		stack: ['AWS ECS', 'Terraform', 'GitHub Actions']
+	},
+	{
+		title: 'LG Energy Storage System (ESS) tooling',
+		featured: true,
+		org: 'IFELSE',
+		role: 'Full-stack + embedded',
+		summary:
+			'Updated and debugged Device Management Client and CLI tools for battery energy storage systems, across Windows-based (Gen 1/2) and Linux-based (Gen 3) generations. Also wrote a Rust compatibility shim replacing a Windows-only proprietary SDK dependency, so the client can be built natively for Linux.',
+		stack: ['C++', 'Rust', 'Linux / Windows']
+	},
+	{
+		title: 'Lexphere',
+		org: 'IFELSE',
+		role: 'Cloud + DevOps',
+		summary:
+			'Multi-tenant SaaS platform for law firms – handled the AWS infrastructure and deployment pipeline across its microservices, and built the super-admin console frontend.',
+		stack: ['AWS', 'SvelteKit', 'CI/CD']
+	},
+	{
+		title: 'Enrollment Management System',
+		org: 'Seaversity',
+		role: 'Full-stack',
+		summary:
+			'Course enrollment and admin platform for vocational/maritime training providers – course catalog, scheduling, payments, and an admin console for managing training programs end to end. Built once, deployed per institution.',
+		stack: ['Nuxt', 'NestJS', 'PostgreSQL'],
+		image: enrollmentSystem,
+		variants: ['MTI', 'PMMA', 'STI', 'USMC', 'STIA']
+	},
+	{
+		title: 'AI-Powered HRIS Productivity Service',
+		org: 'IFELSE',
+		role: 'Full-stack + AI',
+		summary:
+			'Multi-tenant HR backend with OpenAI-integrated productivity reporting – ticket handling, timesheet analysis, and automated productivity reports across tenant organizations.',
+		stack: ['NestJS', 'OpenAI', 'RabbitMQ']
+	},
+	{
+		title: 'AGV Fleet Integration Middleware',
+		featured: true,
+		org: 'IFELSE',
+		role: 'Systems + Robotics',
+		summary:
+			'Middleware bridging a Manufacturing Execution System (Oracle), an autonomous robot fleet (Bear Robotics ACS), and PLC hardware – real-time order dispatch, hardware polling with retry/circuit-breaker logic, and a live operations dashboard. Ported from an original C# implementation to Go, then rewritten again in Rust for cross-platform deployment.',
+		stack: ['Rust', 'Oracle', 'Industrial protocols']
+	},
+	{
+		title: 'Interactive Tour Guide Robot Platform',
+		org: 'IFELSE',
+		role: 'Full-stack',
+		summary:
+			'Backend and dashboard for a facility/tour-guide robot deployment – organization and facility management, event announcements, gallery content, and a live operations dashboard for staff.',
+		stack: ['NestJS', 'SvelteKit', 'Prisma']
+	},
+	{
+		title: 'Fintech/Crypto Platform Backend',
+		org: 'IFELSE',
+		role: 'Full-stack',
+		summary:
+			'Backend for a wallet, trading, and staking platform – membership, referrals, loans, and payments alongside on-chain and trading-bot functionality, plus its AWS deployment infrastructure. Largest single codebase by commit volume across all my client work.',
+		stack: ['NestJS', 'SvelteKit', 'PostgreSQL']
+	},
+	{
+		title: 'Terraform State Server',
+		org: 'IFELSE',
+		role: 'DevOps',
+		summary:
+			'Self-hosted remote state backend for Terraform, built from scratch rather than depending on a managed service – state locking and storage for infrastructure-as-code pipelines.',
+		stack: ['Go', 'Terraform', 'Infrastructure']
+	},
+	{
+		title: 'New Era Cap — VIP Customer Management System',
+		org: 'Freelance',
+		role: 'Full-stack',
+		summary:
+			'VIP customer management system for New Era Cap Philippines (hats and apparel retail) – customer accounts and membership/loyalty tracking, deployed live in 2023.',
+		stack: ['NestJS', 'Nuxt 3'],
+		note: 'Site no longer live'
+	}
+];
+
+export const personalProjects: Project[] = [
+	{
+		title: 'AUM Attendance System',
+		featured: true,
+		role: 'Full-stack',
+		summary:
+			'Multi-tenant attendance platform built from scratch – Discord and Telegram bots for clock-in/out, a SvelteKit dashboard and admin panel, and an Elysia + PostgreSQL API underneath.',
+		stack: ['SvelteKit', 'Elysia', 'PostgreSQL'],
+		image: aumDashboard
+	},
+	{
+		title: 'HomeNVR',
+		featured: true,
+		role: 'Systems',
+		summary:
+			'Cross-platform, self-hosted NVR – a single static Go daemon replacing fragile Python glue: process supervision, motion/sound-gated recording, and a browser-based control panel.',
+		stack: ['Go', 'Embedded panel', 'Cross-platform'],
+		image: homenvrStatus
+	},
+	{
+		title: 'TofuStack',
+		role: 'Full-stack',
+		summary:
+			'Opinionated SvelteKit starter – a Hono API mounted directly on SvelteKit’s catch-all route instead of a separate backend, with Drizzle, PASETO auth, and dependency injection via TSyringe.',
+		stack: ['SvelteKit', 'Hono', 'Drizzle'],
+		link: 'https://github.com/ric-dg/TofuStack-bunified'
+	},
+	{
+		title: 'reknix',
+		role: 'Full-stack',
+		summary:
+			'Open-source, self-hostable game analytics – a Rust (axum + sqlx) event-ingest server with Prometheus metrics and an OpenAPI-generated TypeScript client, feeding a SvelteKit dashboard.',
+		stack: ['Rust', 'PostgreSQL', 'SvelteKit'],
+		link: 'https://github.com/reknix/reknix'
+	},
+	{
+		title: 'Multi-Game Studio Framework',
+		role: 'Game dev + Rust',
+		summary:
+			'A shared Rust core (gdext bindings, deterministic board/progression/scoring, 23 unit tests) meant to back a whole line of Godot games, not just one. Reference game exports to both Windows and signed Android APK.',
+		stack: ['Rust', 'Godot', 'GDExtension'],
+		wip: true
+	},
+	{
+		title: 'Home Kubernetes GitOps Cluster',
+		role: 'Systems + DevOps',
+		summary:
+			'GitOps-managed Kubernetes cluster for a home lab – load balancing and ingress with automated TLS, a full observability stack, all declaratively managed and synced via ArgoCD. Doubles as a dev workspace and a place to test-drive Linux distros.',
+		stack: ['Kubernetes', 'ArgoCD', 'GitOps']
+	},
+	{
+		title: 'Bida Juan(a)',
+		role: 'Game dev',
+		summary:
+			'A historical RPG exploring Filipino games and culture (Larong Pinoy), from early in my career – before the pivot into web and infrastructure work.',
+		stack: ['Unity3D', 'Game design'],
+		link: 'https://youtu.be/SVjXTlFarOw'
+	}
+];

@@ -1,7 +1,8 @@
-# ricardo.dev
+# Portfolio of Ricardo De Guzman Jr.
 
-Personal portfolio. SvelteKit + TypeScript, fully static (`@sveltejs/adapter-static`,
-whole site prerendered at build time — no server, no SSR runtime needed at all).
+Live at [ric.svnts.xyz](https://ric.svnts.xyz/). A Windows XP-era homepage, built the modern way:
+SvelteKit and TypeScript, prerendered to one static HTML file. No framework runtime, web fonts or
+third-party requests reach the visitor.
 
 ## Developing
 
@@ -10,24 +11,52 @@ bun install
 bun run dev -- --open
 ```
 
-## Before deploying
+## Changing the content
 
-- [ ] Replace the placeholder project cards in `src/routes/+page.svelte` (search
-      for `TODO(ricardo)`) with real, NDA-cleared screenshots and descriptions.
-- [ ] Replace the About section's placeholder bio text.
-- [ ] Add real screenshot files under `static/` and point each `Project.image`
-      at them (see `src/lib/types.ts`).
+All content except the About text lives in `src/lib/data/`:
+
+| File          | Holds                                                   |
+| ------------- | ------------------------------------------------------- |
+| `projects.ts` | Client and personal projects. `featured` = a full card. |
+| `career.ts`   | Experience and skills. Keep in step with the CV.        |
+| `site.ts`     | Name, links, page sections, teammates' webring.         |
+
+The About text is in `src/routes/+page.svelte`.
+
+The CV is edited in Google Docs, not here. `cv` in `site.ts` is its link; with
+`https://docs.google.com/document/d/<ID>/export?format=pdf` visitors always download the latest
+version, with no rebuild.
+
+To add a screenshot, put an NDA-safe PNG in `src/lib/assets/projects/` and import it in
+`projects.ts` with `?w=1280;640&enhanced`. The build makes the AVIF and WebP sizes.
+
+## How it is put together
+
+- `src/app.css` holds the design tokens. Each color is one `light-dark()` pair, so both themes are
+  defined in one place.
+- `src/routes/+layout.ts` sets `csr = false`, so component `<script>` blocks run at build time only.
+  Browser code (theme, clock, copy, visit counter) goes in `src/lib/enhance.js`, which is inlined.
+- Collapsing rows, screenshot popups and the marquee pause button are plain HTML and CSS.
+- `static/_headers` sets caching and security headers on Cloudflare Pages.
+
+## Visit counter
+
+`functions/api/visits.ts` is a Cloudflare Pages Function that keeps one number in a D1 database. It
+counts one visit per browser session and stores nothing about the visitor. Until the database is
+connected, the counter stays hidden.
+
+To connect it, once, in the Cloudflare dashboard:
+
+1. Create a D1 database named `portfolio`.
+2. Run `db/schema.sql` in its console.
+3. In the Pages project, add a D1 binding named `DB` that points to it.
+4. Deploy again.
 
 ## Checking, building, deploying
 
 ```sh
-bun run check   # svelte-check (types)
-bun run lint    # prettier + eslint
-bun run build   # outputs a fully static site to ./build
-bun run preview # serve the production build locally
+bun run verify  # types, lint and build: the same command CI runs
+bun run preview # serve the build locally (without the counter)
 ```
 
-`./build` after `bun run build` is a plain static site — deploy it to Cloudflare
-Pages by connecting this GitHub repo (build command `bun run build`, output
-directory `build`), or drag-and-drop the `build/` folder into the Cloudflare
-Pages dashboard for a one-off deploy with no CI wiring at all.
+Cloudflare Pages settings: build command `bun run build`, output directory `build`.

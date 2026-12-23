@@ -1,0 +1,105 @@
+import type { Job, SkillGroup } from '$lib/types';
+
+// A short version of the CV, which lives on Google Drive. Update them together.
+export const jobs: Job[] = [
+	{
+		org: 'KargaX',
+		role: 'Head of Product',
+		period: 'May 2026 – now',
+		summary: 'Moving logistics operations off spreadsheets and onto automated internal systems.',
+		current: true
+	},
+	{
+		org: 'IFELSE Philippines',
+		role: 'Senior Full-Stack Developer',
+		period: 'Jun 2025 – now',
+		summary:
+			'Architecture support across flagship products and global clients, including LG’s OTA platform, plus private cloud infrastructure.',
+		current: true
+	},
+	{
+		org: 'IFELSE Philippines',
+		role: 'Full-Stack Developer (contractual)',
+		period: 'Sep 2024 – Jun 2025',
+		summary:
+			'LG battery storage software in C++, AWS cost and security work, and faster build pipelines.'
+	},
+	{
+		org: 'Seaversity',
+		role: 'Chief Technology Officer',
+		period: 'Apr 2021 – Mar 2025',
+		summary: 'Ran technical operations: servers on-premises and on AWS, CI/CD, and automation.'
+	},
+	{
+		org: 'PCI Tech Center',
+		role: 'DevOps Engineer / Consultant',
+		period: 'Dec 2021 – Jun 2022',
+		summary: 'Set up AWS infrastructure for new clients.'
+	},
+	{
+		org: 'Philippine Cyber Institute',
+		role: 'Software, Game and DevOps Engineer',
+		period: 'Aug 2018 – Apr 2021',
+		summary: 'Moved the company’s web apps to AWS, and built games, VR and AR in Unity3D.'
+	},
+	{
+		org: 'Cyberwhiz Innovation & Solutions',
+		role: 'Software Developer',
+		period: 'Aug 2015 – Nov 2017',
+		summary: 'Unity3D apps: school attendance with SMS, an AR coloring book, a hologram game.'
+	}
+];
+
+export const skills: SkillGroup[] = [
+	{
+		name: 'Cloud and DevOps',
+		items: [
+			'AWS',
+			'Terraform',
+			'Docker',
+			'Podman',
+			'Proxmox',
+			'GitHub Actions',
+			'Jenkins',
+			'AWS CodePipeline'
+		]
+	},
+	{
+		name: 'Web and software',
+		items: [
+			'SvelteKit',
+			'NestJS',
+			'Nuxt',
+			'Vue',
+			'Next.js',
+			'React',
+			'Remix',
+			'Rust',
+			'Go',
+			'C++',
+			'Python'
+		]
+	},
+	{
+		name: 'Systems',
+		items: ['Linux administration', 'SELinux', 'Bash and Fish scripting', 'Security patching']
+	},
+	{
+		name: 'Data',
+		items: ['PostgreSQL', 'MySQL / MariaDB', 'SQLite', 'MongoDB', 'Redis', 'Memcached']
+	},
+	{
+		name: 'AI',
+		items: [
+			'AI-assisted development',
+			'Local LLMs (Ollama, vLLM)',
+			'Model quantization',
+			'RAG',
+			'Prompt engineering'
+		]
+	},
+	{
+		name: 'Product',
+		items: ['Roadmaps', 'MVP prototyping', 'Logistics automation', 'Investor pitching']
+	}
+];

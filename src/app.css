@@ -1,126 +1,144 @@
 /*
-  Design tokens. "Plain personal homepage" base - white background, classic
-  hyperlink blue/purple, minimal chrome - with bold Space-Jam-style accent
-  colors reserved for small graphics (nav orbs, badges), not the page itself.
-  Dark mode keeps the same plain-but-colorful personality at night.
+  Design tokens. Windows XP's "Luna" palette by day, the same hills by night.
+  Each token holds both themes through light-dark(); color-scheme picks one, so
+  a theme change is one property and no token is ever defined twice.
 
-  Every color used anywhere in the app must trace back to a token here -
-  never hardcode a hex outside this file.
+  Colors used by more than one component live here. Fonts are ones the
+  visitor's system already has, so nothing is downloaded.
 */
 :root {
-	--bg: #ffffff;
-	--bg-panel: #ffffff;
-	--fg: #1a1a1a;
-	--fg-dim: #4a4a4a;
-	--link: #0000ee;
-	--link-visited: #551a8b;
-	--border: #c9c9c9;
+	color-scheme: light dark;
 
-	/* Accent colors - used only for the nav orbs, the crossfade badge, and
-	   small decorative touches. Never the page background or body text. */
-	--orb-1: #ff8a00;
-	--orb-2: #7b2ff7;
-	--orb-3: #00a9b8;
-	--orb-4: #2ecc40;
-	--focus-ring: #0000ee;
+	--bg: light-dark(#ffffff, #10141f);
+	--panel: light-dark(#ffffff, #1a2032);
+	--face: light-dark(#ece9d8, #232a3d);
+	--pane: light-dark(#7a96df, #161c2e);
+	--pane-box: light-dark(#d6dff7, #20283e);
+	--fg: light-dark(#1b1b1b, #e9ecf5);
+	--fg-dim: light-dark(#4a4a4a, #aab2c8);
+	--link: light-dark(#0033cc, #8fb4ff);
+	--link-visited: light-dark(#551a8b, #c9a6ff);
+	--heading: light-dark(#0a3a9c, #a9c6ff);
+	--border: light-dark(#aca899, #3b4560);
+	--border-soft: light-dark(#d9d6c8, #2c3449);
 
-	/* Overlays drawn on top of photo content (the lightbox backdrop, the
-	   image-count badge) - deliberately theme-invariant, not redefined
-	   below, since they sit on a screenshot's own colors, not the page's. */
-	--overlay-scrim: rgb(0 0 0 / 70%);
-	--badge-bg: rgb(0 0 0 / 65%);
-	--badge-fg: #ffffff;
+	/* Window chrome: the same in both themes, always under white text. */
+	--luna: #245edb;
+	--luna-deep: #1941a5;
+	--luna-lit: #3f7ff0;
+	--start: #35803a;
+	--start-lit: #4c9d4a;
 
-	--font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-	--font-sans: Georgia, 'Times New Roman', Times, serif;
-	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-ui: Tahoma, Verdana, 'Segoe UI', system-ui, sans-serif;
+	--font-title: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+	--font-mono: 'Lucida Console', Menlo, Consolas, ui-monospace, monospace;
 
-	--measure: 56rem;
 	--space-1: 0.5rem;
 	--space-2: 1rem;
 	--space-3: 1.5rem;
 	--space-4: 2.5rem;
-	--space-5: 3.5rem;
+	--gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+	--taskbar: 2.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		--bg: #14141a;
-		--bg-panel: #1c1c24;
-		--fg: #ececec;
-		--fg-dim: #a8a8b3;
-		--link: #7fa8ff;
-		--link-visited: #c9a0ff;
-		--border: #3a3a45;
-	}
+:root[data-theme='light'] {
+	color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-	--bg: #14141a;
-	--bg-panel: #1c1c24;
-	--fg: #ececec;
-	--fg-dim: #a8a8b3;
-	--link: #7fa8ff;
-	--link-visited: #c9a0ff;
-	--border: #3a3a45;
+	color-scheme: dark;
 }
 
-* {
+*,
+::before,
+::after {
 	box-sizing: border-box;
 }
 
 html {
-	color-scheme: light dark;
+	/* Keeps anchors and focused links clear of the fixed taskbar. */
+	scroll-padding-block: var(--space-2) calc(var(--taskbar) + var(--space-2));
+	text-size-adjust: 100%;
 }
 
 body {
 	margin: 0;
 	background: var(--bg);
 	color: var(--fg);
-	font-family: var(--font-sans);
-	font-size: 1.05rem;
-	line-height: 1.65;
+	font: 1rem/1.6 var(--font-ui);
 }
 
 h1,
 h2,
 h3 {
-	font-family: var(--font-ui);
-	font-weight: 700;
+	margin: 0;
+	font-family: var(--font-title);
 	line-height: 1.2;
 	text-wrap: balance;
 }
 
+p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
 a {
 	color: var(--link);
+	overflow-wrap: anywhere;
 }
 
 a:visited {
 	color: var(--link-visited);
 }
 
-a:focus-visible,
-button:focus-visible {
-	outline: 2px solid var(--focus-ring);
+:focus-visible {
+	outline: 2px solid var(--link);
 	outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	* {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-	}
+button {
+	font: inherit;
+	cursor: pointer;
 }
 
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
+/* The XP push button, for links and real buttons alike. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.25rem 1.1rem;
+	border: 1px solid #003c74;
+	border-radius: 3px;
+	background: linear-gradient(#ffffff, #ece9d8 88%, #d6d0c5);
+	color: #1b1b1b;
+	font-size: 0.9375rem;
+	text-decoration: none;
+}
+
+.button:visited {
+	color: #1b1b1b;
+}
+
+.button:hover {
+	box-shadow: inset 0 0 0 2px #f8b330;
+}
+
+.button:active {
+	background: #e3e0d0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }

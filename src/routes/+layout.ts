@@ -1,3 +1,4 @@
-// Every route in this site is static content - prerender the whole thing at
-// build time so the deployed output is plain HTML/CSS/JS with no server.
+// The page is static content: prerender it to plain HTML, and skip Svelte's
+// client runtime entirely. The few interactive bits live in $lib/enhance.js.
 export const prerender = true;
+export const csr = false;

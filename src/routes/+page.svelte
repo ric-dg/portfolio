@@ -1,339 +1,244 @@
 <script lang="ts">
+	import Footer from '$lib/components/Footer.svelte';
+	import Hero from '$lib/components/Hero.svelte';
+	import Marquee from '$lib/components/Marquee.svelte';
+	import ProjectList from '$lib/components/ProjectList.svelte';
 	import Section from '$lib/components/Section.svelte';
-	import TerminalLine from '$lib/components/TerminalLine.svelte';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
-	import CrossfadeBadge from '$lib/components/CrossfadeBadge.svelte';
-	import type { Project } from '$lib/types';
+	import Taskbar from '$lib/components/Taskbar.svelte';
+	import TaskPane from '$lib/components/TaskPane.svelte';
+	import { jobs, skills } from '$lib/data/career';
+	import { personalProjects, workProjects } from '$lib/data/projects';
+	import { site } from '$lib/data/site';
+	import enhance from '$lib/enhance.js?raw';
 
-	const roles = ['Web Developer', 'DevOps', 'Cloud Engineer'];
+	const ogImage = `${site.url}og-image.png`;
 
-	// images stays unset until a real, NDA-safe screenshot exists for a
-	// project - ProjectCard picks an honest placeholder label for the gap
-	// (confidential / no screenshot yet / see link below) rather than a
-	// vague "pending" that doesn't distinguish the two.
-	//
-	// Split into paid/client work vs. personal projects - flattening both
-	// into one list understated the professional track record by diluting
-	// it with hobby projects, which matters for a paid-engagement pitch.
-	const workProjects: Project[] = [
-		{
-			title: 'KargaX — legacy-to-automated logistics platform',
-			role: 'Head of Product / Full-stack',
-			summary:
-				'Own the product roadmap moving trucking and logistics operations off fragmented spreadsheet workflows onto a scalable, automated system - reporting, SLA tracking, and account management, end to end.',
-			stack: ['SvelteKit', 'NestJS', 'PostgreSQL']
-		},
-		{
-			title: 'LG OTA Platform — AWS cloud migration & CI/CD',
-			role: 'IFELSE / DevOps + Cloud',
-			summary:
-				'Co-authored the planning and migration of LG’s OTA platform AWS infrastructure to IFELSE’s account - re-provisioned ECS clusters, tightened IAM policies, and overhauled build pipelines for faster, more reliable deployments.',
-			stack: ['AWS ECS', 'Terraform', 'GitHub Actions']
-		},
-		{
-			title: 'LG Energy Storage System (ESS) tooling',
-			role: 'IFELSE / Full-stack + embedded',
-			summary:
-				'Updated and debugged Device Management Client and CLI tools for battery energy storage systems, across Windows-based (Gen 1/2) and Linux-based (Gen 3) generations. Also wrote a Rust compatibility shim replacing a Windows-only proprietary SDK dependency, so the client can be built natively for Linux.',
-			stack: ['C++', 'Rust', 'Linux / Windows']
-		},
-		{
-			title: 'Lexphere',
-			role: 'IFELSE / Cloud + DevOps',
-			summary:
-				'Multi-tenant SaaS platform for law firms - handled the AWS infrastructure and deployment pipeline across its microservices, and built the super-admin console frontend.',
-			stack: ['AWS', 'SvelteKit', 'CI/CD']
-		},
-		{
-			title: 'Enrollment Management System',
-			role: 'Seaversity / Full-stack',
-			summary:
-				'Course enrollment and admin platform for vocational/maritime training providers - course catalog, scheduling, payments, and an admin console for managing training programs end to end. Built once, deployed per institution.',
-			stack: ['Nuxt', 'NestJS', 'PostgreSQL'],
-			images: ['/projects/enrollment-system.png'],
-			variants: ['MTI', 'PMMA', 'STI', 'USMC', 'STIA']
-		},
-		{
-			title: 'AI-Powered HRIS Productivity Service',
-			role: 'IFELSE / Full-stack + AI',
-			summary:
-				'Multi-tenant HR backend with OpenAI-integrated productivity reporting - ticket handling, timesheet analysis, and automated productivity reports across tenant organizations.',
-			stack: ['NestJS', 'OpenAI', 'RabbitMQ']
-		},
-		{
-			title: 'AGV Fleet Integration Middleware',
-			role: 'IFELSE / Systems + Robotics',
-			summary:
-				'Middleware bridging a Manufacturing Execution System (Oracle), an autonomous robot fleet (Bear Robotics ACS), and PLC hardware - real-time order dispatch, hardware polling with retry/circuit-breaker logic, and a live operations dashboard. Ported from an original C# implementation to Go, then rewritten again in Rust for cross-platform deployment.',
-			stack: ['Rust', 'Oracle', 'Industrial protocols']
-		},
-		{
-			title: 'Interactive Tour Guide Robot Platform',
-			role: 'IFELSE / Full-stack',
-			summary:
-				'Backend and dashboard for a facility/tour-guide robot deployment - organization and facility management, event announcements, gallery content, and a live operations dashboard for staff.',
-			stack: ['NestJS', 'SvelteKit', 'Prisma']
-		},
-		{
-			title: 'Fintech/Crypto Platform Backend',
-			role: 'IFELSE / Full-stack',
-			summary:
-				'Backend for a wallet, trading, and staking platform - membership, referrals, loans, and payments alongside on-chain and trading-bot functionality, plus its AWS deployment infrastructure. Largest single codebase by commit volume across all my client work.',
-			stack: ['NestJS', 'SvelteKit', 'PostgreSQL']
-		},
-		{
-			title: 'Terraform State Server',
-			role: 'IFELSE / DevOps',
-			summary:
-				'Self-hosted remote state backend for Terraform, built from scratch rather than depending on a managed service - state locking and storage for infrastructure-as-code pipelines.',
-			stack: ['Go', 'Terraform', 'Infrastructure']
-		},
-		{
-			title: 'New Era Cap — VIP Customer Management System',
-			role: 'Freelance / Full-stack',
-			summary:
-				'VIP customer management system for New Era Cap Philippines (hats and apparel retail) - customer accounts and membership/loyalty tracking, deployed live in 2023.',
-			stack: ['NestJS', 'Nuxt 3'],
-			noImageLabel: 'site no longer live'
-		}
-	];
+	// Tells search engines who this page is about.
+	const person = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: site.name,
+		url: site.url,
+		jobTitle: jobs.filter((job) => job.current).map((job) => job.role),
+		sameAs: [site.github, site.linkedin]
+	});
 
-	const personalProjects: Project[] = [
-		{
-			title: 'AUM Attendance System',
-			role: 'Full-stack',
-			summary:
-				'Multi-tenant attendance platform built from scratch - Discord and Telegram bots for clock-in/out, a SvelteKit dashboard and admin panel, and an Elysia + PostgreSQL API underneath.',
-			stack: ['SvelteKit', 'Elysia', 'PostgreSQL'],
-			images: ['/projects/aum-dashboard.png']
-		},
-		{
-			title: 'HomeNVR',
-			role: 'Systems',
-			summary:
-				'Cross-platform, self-hosted NVR - a single static Go daemon replacing fragile Python glue: process supervision, motion/sound-gated recording, and a browser-based control panel.',
-			stack: ['Go', 'Embedded panel', 'Cross-platform'],
-			images: ['/projects/homenvr-status.png']
-		},
-		{
-			title: 'TofuStack',
-			role: 'Full-stack',
-			summary:
-				'Opinionated SvelteKit starter - a Hono API mounted directly on SvelteKit’s catch-all route instead of a separate backend, with Drizzle, PASETO auth, and dependency injection via TSyringe.',
-			stack: ['SvelteKit', 'Hono', 'Drizzle'],
-			link: 'https://github.com/ric-dg/TofuStack-bunified'
-		},
-		{
-			title: 'reknix',
-			role: 'Full-stack',
-			summary:
-				'Open-source, self-hostable game analytics - a Rust (axum + sqlx) event-ingest server with Prometheus metrics and an OpenAPI-generated TypeScript client, feeding a SvelteKit dashboard.',
-			stack: ['Rust', 'PostgreSQL', 'SvelteKit'],
-			link: 'https://github.com/reknix/reknix'
-		},
-		{
-			title: 'Multi-Game Studio Framework',
-			role: 'Game dev + Rust',
-			summary:
-				'Work in progress - a shared Rust core (gdext bindings, deterministic board/progression/scoring, 23 unit tests) meant to back a whole line of Godot games, not just one. Reference game exports to both Windows and signed Android APK.',
-			stack: ['Rust', 'Godot', 'GDExtension']
-		},
-		{
-			title: 'Home Kubernetes GitOps Cluster',
-			role: 'Systems + DevOps',
-			summary:
-				'GitOps-managed Kubernetes cluster for a home lab - load balancing and ingress with automated TLS, a full observability stack, all declaratively managed and synced via ArgoCD. Doubles as a dev workspace and a place to test-drive Linux distros.',
-			stack: ['Kubernetes', 'ArgoCD', 'GitOps']
-		},
-		{
-			title: 'Bida Juan(a)',
-			role: 'Game dev',
-			summary:
-				'A historical RPG exploring Filipino games and culture (Larong Pinoy), from early in my career - before the pivot into web and infrastructure work.',
-			stack: ['Unity3D', 'Game design'],
-			link: 'https://youtu.be/SVjXTlFarOw'
-		}
-	];
+	// type=module defers the script and keeps its names out of the global scope.
+	const scripts =
+		`<script type="application/ld+json">${person}<` +
+		`/script><script type="module">${enhance}<` +
+		'/script>';
 </script>
 
 <svelte:head>
-	<title>Ricardo De Guzman Jr. — Web Developer / DevOps / Cloud Engineer</title>
-	<meta
-		name="description"
-		content="Web developer, DevOps and cloud engineer. Full-stack builds, from the interface to the infrastructure underneath it."
-	/>
-
-	<!-- Open Graph / Twitter Card - without these, sharing the link (email,
-	     Slack, LinkedIn) renders a blank preview with no title/image. -->
+	<title>{site.title}</title>
+	<meta name="description" content={site.description} />
+	<link rel="canonical" href={site.url} />
+	<!-- Link previews. Twitter/X falls back to the og: tags for the rest. -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://ric.svnts.xyz/" />
-	<meta
-		property="og:title"
-		content="Ricardo De Guzman Jr. — Web Developer / DevOps / Cloud Engineer"
-	/>
-	<meta
-		property="og:description"
-		content="Web developer, DevOps and cloud engineer. Full-stack builds, from the interface to the infrastructure underneath it."
-	/>
-	<meta property="og:image" content="https://ric.svnts.xyz/og-image.png" />
+	<meta property="og:url" content={site.url} />
+	<meta property="og:title" content={site.title} />
+	<meta property="og:description" content={site.description} />
+	<meta property="og:image" content={ogImage} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta
-		name="twitter:title"
-		content="Ricardo De Guzman Jr. — Web Developer / DevOps / Cloud Engineer"
-	/>
-	<meta
-		name="twitter:description"
-		content="Web developer, DevOps and cloud engineer. Full-stack builds, from the interface to the infrastructure underneath it."
-	/>
-	<meta name="twitter:image" content="https://ric.svnts.xyz/og-image.png" />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own code and data, inlined at build time -->
+	{@html scripts}
 </svelte:head>
 
-<section class="hero">
-	<TerminalLine command="whoami">
-		<h1>Ricardo De Guzman Jr.</h1>
-		<p class="tagline">
-			<span class="sr-only">Web Developer, DevOps, and Cloud Engineer</span>
-			<span aria-hidden="true"><CrossfadeBadge labels={roles} /></span>
-		</p>
-	</TerminalLine>
-</section>
+<Hero />
+<Marquee
+	text="Welcome to my corner of the internet, and thanks for stopping by. No loading screen, no pop-ups, and the background MIDI is off."
+/>
 
-<Section id="about" heading="about">
-	<p>
-		Full-stack developer, DevOps, and cloud engineer with 10+ years across game dev, web, and cloud
-		infrastructure. I build applications end-to-end - not just the pages people click through, but
-		the systems behind them: accounts and permissions, document uploads, reporting, and the cloud
-		infrastructure that keeps it all running. Currently Head of Product at KargaX and Senior
-		Full-Stack Developer at IFELSE - co-planning architecture with the CTO and supporting every dev
-		there across client work including LG's OTA platform and battery energy storage system software.
-		Previously CTO at Seaversity.
-	</p>
-	<p class="dim">
-		Started on Unity3D games and AR/VR experiments before the web, back when &lt;marquee&gt; tags
-		shipped without irony - still prefer things that are simple and work over things that are
-		impressive and fragile.
-	</p>
-	<p class="dim">
-		In 2018, our team
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-		<a
-			href="https://2018.spaceappschallenge.org/challenges/universe-beauty-and-wonder/virtual-space-exploration/teams/pci-seaversity-vr/"
-			target="_blank"
-			rel="noopener noreferrer">PCI Seaversity VR</a
+<div class="explorer">
+	<TaskPane />
+	<main>
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs and a static file -->
+		<Section id="about" heading="About">
+			<div class="prose">
+				<p>
+					I have worked across games, web and cloud infrastructure for more than 10 years. Most of
+					that is the part behind the page: accounts and permissions, document uploads, reporting,
+					and the infrastructure that keeps it all running. At IFELSE I co-plan architecture with
+					the CTO and support every developer there.
+				</p>
+				<p>
+					I use AI coding tools every day, with code review, tests and CI checks before anything
+					ships.
+				</p>
+				<p>
+					I started with Unity3D games and AR/VR experiments, back when &lt;marquee&gt; tags shipped
+					without irony. I still prefer things that are simple and work over things that are
+					impressive and fragile.
+				</p>
+				<ul>
+					<li>
+						<b>NASA Space Apps Challenge 2018.</b> I led the VR side of Mars2Earth VR. Our team,
+						<a
+							href="https://2018.spaceappschallenge.org/challenges/universe-beauty-and-wonder/virtual-space-exploration/teams/pci-seaversity-vr/"
+							>PCI Seaversity VR</a
+						>, became a Global Nominee from
+						<a
+							href="https://2018.spaceappschallenge.org/locations/makati-city-bonifacio-global-city/"
+							>Makati / BGC</a
+						>
+						and was
+						<a href="https://www.youtube.com/watch?v=_VMjFPb09y4">covered on ABS-CBN’s Bandila</a>.
+					</li>
+					<li>
+						<b>Rocky Linux.</b> When CentOS 8 reached its early end of life, I moved our Seaversity
+						and PCI servers to <a href="https://rockylinux.org/">Rocky Linux</a> at its 2021 launch. I
+						also sat in on its Testing Team’s meetings in 2021–22 to learn how a distribution gets tested
+						and released.
+					</li>
+				</ul>
+			</div>
+		</Section>
+
+		<Section heading="Experience">
+			<ol class="jobs">
+				{#each jobs as job (job.period)}
+					<li class:current={job.current}>
+						<p class="period">{job.period}</p>
+						<div>
+							<h3>{job.role}, {job.org}</h3>
+							<p>{job.summary}</p>
+						</div>
+					</li>
+				{/each}
+			</ol>
+		</Section>
+
+		<Section
+			id="work"
+			heading="Client work"
+			note="A selection. A lot of client work stays off this page under NDA, and I am happy to walk through more in a call."
 		>
-		reached the
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-		<a
-			href="https://2018.spaceappschallenge.org/locations/makati-city-bonifacio-global-city/"
-			target="_blank"
-			rel="noopener noreferrer">Global Finalist round</a
+			<ProjectList projects={workProjects} more="More client work" />
+		</Section>
+
+		<Section
+			id="projects"
+			heading="Personal projects"
+			note="Built and maintained on my own time, outside client work."
 		>
-		at NASA's Space Apps Challenge (Makati City / BGC), earning a Global Nominee spot in the Virtual Space
-		Exploration category for Mars2Earth VR - I led the VR side.
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-		<a href="https://www.youtube.com/watch?v=_VMjFPb09y4" target="_blank" rel="noopener noreferrer"
-			>Covered on ABS-CBN's Bandila</a
-		>.
-	</p>
-	<p class="dim">
-		When CentOS 8 reached its early end of life, I moved our Seaversity / PCI servers to
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-		<a href="https://rockylinux.org/" target="_blank" rel="noopener noreferrer">Rocky Linux</a> at its
-		2021 launch, and sat in on the Rocky Linux Testing Team's meetings in 2021-22 to learn how a distribution
-		gets tested and released.
-	</p>
-</Section>
+			<ProjectList projects={personalProjects} more="More personal projects" />
+		</Section>
 
-<Section id="work" heading="work">
-	<p class="dim section-note">
-		A selection, not the full picture - a lot of client work stays off here by NDA. Happy to walk
-		through more in a call.
-	</p>
-	<div class="grid">
-		{#each workProjects as project (project.title)}
-			<ProjectCard {project} context="work" />
-		{/each}
-	</div>
-</Section>
+		<Section heading="Skills">
+			<dl class="skills">
+				{#each skills as group (group.name)}
+					<div>
+						<dt>{group.name}</dt>
+						<dd>{group.items.join(', ')}</dd>
+					</div>
+				{/each}
+			</dl>
+		</Section>
 
-<Section id="projects" heading="personal projects">
-	<p class="dim section-note">
-		Side projects built and maintained on my own time, outside client work.
-	</p>
-	<div class="grid">
-		{#each personalProjects as project (project.title)}
-			<ProjectCard {project} context="personal" />
-		{/each}
-	</div>
-</Section>
+		<Section id="contact" heading="Contact" note="Have a system to build, move or untangle?">
+			<p class="email"><a id="email" href="mailto:{site.email}">{site.email}</a></p>
+			<p class="actions">
+				<button id="copy" class="button" type="button" hidden> Copy email </button>
+				<a class="button" href={site.linkedin}>LinkedIn</a>
+				<a class="button" href={site.github}>GitHub</a>
+				<a class="button" href={site.cv} download>Download CV</a>
+				<span id="copied" role="status"></span>
+			</p>
+		</Section>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	</main>
+</div>
 
-<Section id="contact" heading="contact">
-	<TerminalLine command="cat contact.txt">
-		<ul class="contact-list">
-			<li><a href="mailto:ricdeguzman@svnts.xyz">ricdeguzman@svnts.xyz</a></li>
-			<li>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-				<a href="https://github.com/ric-dg" target="_blank" rel="noopener noreferrer"
-					>github.com/ric-dg</a
-				>
-			</li>
-			<li>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external URL, not an internal route. -->
-				<a
-					href="https://www.linkedin.com/in/deguzmanricardo016/"
-					target="_blank"
-					rel="noopener noreferrer">linkedin.com/in/deguzmanricardo016</a
-				>
-			</li>
-			<li>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static asset download, not an app route. -->
-				<a href="/ricardo-de-guzman-cv.pdf" download>download-cv.pdf</a>
-			</li>
-		</ul>
-	</TerminalLine>
-</Section>
+<Footer />
+<Taskbar />
 
 <style>
-	.hero {
-		padding-block: var(--space-5) var(--space-4);
-	}
-
-	h1 {
-		font-size: clamp(1.5rem, 4vw, 2.25rem);
-		margin: var(--space-2) 0 0;
-	}
-
-	.tagline {
-		font-family: var(--font-mono);
-		color: var(--fg-dim);
-		margin: var(--space-1) 0 0;
-	}
-
-	.dim {
-		color: var(--fg-dim);
-		font-size: 0.9rem;
-	}
-
-	.section-note {
-		margin: 0 0 var(--space-3);
-	}
-
-	.grid {
+	main {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: var(--space-3);
-		/* Default stretch - every card in a row matches its tallest row-mate.
-		   ProjectCard is a flex column internally, so the extra height just
-		   becomes blank space after its last element instead of stretching
-		   any one piece of content. */
-		align-items: stretch;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+		padding: var(--space-3) var(--gutter) var(--space-4);
 	}
 
-	.contact-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
+	.prose,
+	.prose ul {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 44rem;
+	}
+
+	h3 {
+		font-size: 1.0625rem;
+	}
+
+	.jobs {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 54rem;
+	}
+
+	.jobs li {
+		display: grid;
+		gap: 0 var(--space-3);
+	}
+
+	.jobs div p,
+	.period {
+		color: var(--fg-dim);
+		font-size: 0.9375rem;
+	}
+
+	.current .period {
+		color: var(--heading);
+		font-weight: 700;
+	}
+
+	.skills {
+		display: grid;
+		gap: var(--space-2) var(--space-3);
+	}
+
+	dt {
+		font: 700 1.0625rem var(--font-title);
+	}
+
+	dd {
+		color: var(--fg-dim);
+	}
+
+	.email {
+		font: 700 clamp(1.25rem, 1rem + 1.6vw, 2rem) / 1.2 var(--font-title);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	@media (min-width: 40rem) {
+		.skills {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.jobs li {
+			grid-template-columns: 11rem minmax(0, 1fr);
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.explorer {
+			display: grid;
+			grid-template-columns: 17rem minmax(0, 1fr);
+		}
+
+		main {
+			max-width: 70rem;
+			padding-inline: var(--space-4);
+		}
 	}
 </style>

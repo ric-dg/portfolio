@@ -1,56 +1,81 @@
 <script lang="ts">
-	// A real scrolling marquee, built with a CSS animation rather than the
-	// deprecated <marquee> tag - same visual effect, but screen-reader-safe
-	// (the text is just normal text, not fighting the tag's own semantics)
-	// and it honors prefers-reduced-motion for anyone who finds continuous
-	// scrolling motion uncomfortable, instead of forcing it on everyone.
+	// A CSS marquee. It pauses on hover, and the checkbox stops it for good:
+	// anything that moves for more than five seconds needs an off switch.
 	let { text }: { text: string } = $props();
 </script>
 
-<div class="marquee" role="note">
-	<div class="track">
-		<span>{text}</span>
-		<span aria-hidden="true">{text}</span>
+<div class="marquee">
+	<div class="view">
+		<p>{text}</p>
+		<p aria-hidden="true">{text}</p>
 	</div>
+	<label><input type="checkbox" />Pause</label>
 </div>
 
 <style>
 	.marquee {
+		display: flex;
+		align-items: center;
+		border-block: 1px solid var(--border);
+		background: var(--face);
+		font-size: 0.875rem;
+	}
+
+	.view {
+		display: flex;
+		flex: 1;
+		min-width: 0;
 		overflow: hidden;
-		background: var(--fg);
-		color: var(--bg);
-		font-family: var(--font-mono);
-		font-size: 0.85rem;
-		padding-block: 0.4rem;
 		white-space: nowrap;
 	}
 
-	.track {
-		display: inline-flex;
-		gap: 3rem;
-		animation: scroll 18s linear infinite;
-		width: max-content;
+	p {
+		flex: none;
+		min-width: 100%;
+		padding-right: 4rem;
+		padding-left: var(--gutter);
+		animation: scroll 32s linear infinite;
 	}
 
-	.track span {
-		padding-inline: 1.5rem;
+	.marquee:hover p,
+	.marquee:has(:checked) p {
+		animation-play-state: paused;
+	}
+
+	label {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.75rem;
+		padding-inline: 0.75rem var(--gutter);
+		border-left: 1px solid var(--border);
+		cursor: pointer;
+	}
+
+	input {
+		margin: 0;
+		accent-color: var(--luna);
 	}
 
 	@keyframes scroll {
-		from {
-			transform: translateX(0);
-		}
 		to {
-			transform: translateX(-50%);
+			transform: translateX(-100%);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.track {
+		.view {
+			white-space: normal;
+		}
+
+		p {
+			flex: 1;
+			padding-block: 0.4rem;
 			animation: none;
 		}
 
-		.track span:last-child {
+		p + p,
+		label {
 			display: none;
 		}
 	}
