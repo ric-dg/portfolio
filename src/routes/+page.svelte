@@ -153,9 +153,15 @@
 				email address above.
 			</p>
 			<form id="contact-form" action={site.contactForm} method="post">
-				<label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
+				<label>Your name <input name="name" autocomplete="name" maxlength="100" required /></label>
 				<label>
-					Email <input name="email" type="email" autocomplete="email" maxlength="200" required />
+					Your email <input
+						name="email"
+						type="email"
+						autocomplete="email"
+						maxlength="200"
+						required
+					/>
 				</label>
 				<label class="wide">
 					Message <textarea name="message" rows="5" minlength="10" maxlength="5000" required
