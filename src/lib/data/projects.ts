@@ -120,7 +120,7 @@ export const personalProjects: Project[] = [
 		featured: true,
 		role: 'Full-stack',
 		summary:
-			'My own multi-tenant attendance platform, built from scratch and used by AUM, installable as a phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
+			'My own white-label attendance platform, built from scratch and used by AUM. Each organization gets its own branding and rules, in an installable phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
 		stack: ['Rust', 'PostgreSQL', 'PWA'],
 		image: aumDashboard
 	},
