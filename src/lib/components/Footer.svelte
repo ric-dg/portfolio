@@ -11,8 +11,9 @@
 	</ul>
 	<p class="ring">
 		<b>Teammates webring</b>
-		<a href={webring.previous.url}>« {webring.previous.name}</a>
-		<a href={webring.next.url}>{webring.next.name} »</a>
+		{#each webring as { name, url } (url)}
+			<a href={url}>{name}</a>
+		{/each}
 	</p>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	<p id="counter" hidden>Visits since December 2026 <output id="visits"></output></p>

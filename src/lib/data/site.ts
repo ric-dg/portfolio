@@ -22,7 +22,8 @@ export const sections = [
 ];
 
 /** Teammates' portfolios, linked as a webring in the footer. */
-export const webring = {
-	previous: { name: 'Ronnel Suan', url: 'https://rsu.exe.svnts.xyz/' },
-	next: { name: 'Alyssa', url: 'https://ascdesigns.svnts.xyz/' }
-};
+export const webring = [
+	{ name: 'Ronnel Suan', url: 'https://rsu.exe.svnts.xyz/' },
+	{ name: 'Kurt Duane', url: 'https://www.kurtduane.dev/' },
+	{ name: 'Alyssa', url: 'https://ascdesigns.svnts.xyz/' }
+];
