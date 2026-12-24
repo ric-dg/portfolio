@@ -17,6 +17,15 @@ export const workProjects: Project[] = [
 		stack: ['SvelteKit', 'NestJS', 'PostgreSQL']
 	},
 	{
+		title: 'PLUX — digital asset wallet platform',
+		featured: true,
+		org: 'IFELSE',
+		role: 'Full-stack + cloud',
+		summary:
+			'Wallet, trading and staking platform, now moving from custodial to MPC wallets. I plan the architecture with the technical lead, build and debug the API and web apps, and run the AWS infrastructure, containers and deployments.',
+		stack: ['NestJS', 'SvelteKit', 'PostgreSQL', 'AWS ECS']
+	},
+	{
 		title: 'LG OTA Platform — AWS cloud migration & CI/CD',
 		featured: true,
 		org: 'IFELSE',
@@ -35,7 +44,24 @@ export const workProjects: Project[] = [
 		stack: ['C++', 'Rust', 'Linux / Windows']
 	},
 	{
-		title: 'Lexphere',
+		title: 'AI Task Management',
+		org: 'IFELSE',
+		role: 'Planning, full-stack + cloud',
+		summary:
+			'Multi-tenant platform that connects HR and task data with AI agents – workload assessment, timesheet analysis, and automated productivity reports. Planned with the technical lead; I help build and debug it, and run its servers and deployments.',
+		stack: ['NestJS', 'OpenAI', 'RabbitMQ']
+	},
+	{
+		title: 'Digi-job — talent and hiring platform',
+		org: 'IFELSE',
+		role: 'Planning, full-stack + cloud',
+		summary:
+			'Microservices platform that takes professionals from resume to signed contract, with separate portals for clients, talent and admins. Planned with the technical lead; I help build and debug it, and run its servers and deployments.',
+		stack: ['NestJS', 'Next.js', 'RabbitMQ']
+	},
+	{
+		title: 'Lexphere — SaaS for law firms',
+		featured: true,
 		org: 'IFELSE',
 		role: 'Cloud + DevOps',
 		summary:
@@ -53,14 +79,6 @@ export const workProjects: Project[] = [
 		variants: ['MTI', 'PMMA', 'STI', 'USMC', 'STIA']
 	},
 	{
-		title: 'AI-Powered HRIS Productivity Service',
-		org: 'IFELSE',
-		role: 'Full-stack + AI',
-		summary:
-			'Multi-tenant HR backend with OpenAI-integrated productivity reporting – ticket handling, timesheet analysis, and automated productivity reports across tenant organizations.',
-		stack: ['NestJS', 'OpenAI', 'RabbitMQ']
-	},
-	{
 		title: 'AGV Fleet Integration Middleware',
 		featured: true,
 		org: 'IFELSE',
@@ -76,14 +94,6 @@ export const workProjects: Project[] = [
 		summary:
 			'Backend and dashboard for a facility/tour-guide robot deployment – organization and facility management, event announcements, gallery content, and a live operations dashboard for staff.',
 		stack: ['NestJS', 'SvelteKit', 'Prisma']
-	},
-	{
-		title: 'Fintech/Crypto Platform Backend',
-		org: 'IFELSE',
-		role: 'Full-stack',
-		summary:
-			'Backend for a wallet, trading, and staking platform – membership, referrals, loans, and payments alongside on-chain and trading-bot functionality, plus its AWS deployment infrastructure. Largest single codebase by commit volume across all my client work.',
-		stack: ['NestJS', 'SvelteKit', 'PostgreSQL']
 	},
 	{
 		title: 'Terraform State Server',
