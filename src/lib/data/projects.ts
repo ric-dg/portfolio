@@ -32,7 +32,7 @@ export const workProjects: Project[] = [
 		role: 'DevOps + Cloud',
 		summary:
 			'Co-authored the planning and migration of LG’s OTA platform AWS infrastructure to IFELSE’s account – re-provisioned ECS clusters, tightened IAM policies, and overhauled build pipelines for faster, more reliable deployments.',
-		stack: ['AWS ECS', 'Terraform', 'GitHub Actions']
+		stack: ['AWS ECS', 'IAM', 'Docker']
 	},
 	{
 		title: 'LG Energy Storage System (ESS) tooling',
@@ -65,15 +65,15 @@ export const workProjects: Project[] = [
 		org: 'IFELSE',
 		role: 'Cloud + DevOps',
 		summary:
-			'Multi-tenant SaaS platform for law firms – handled the AWS infrastructure and deployment pipeline across its microservices, and built the super-admin console frontend.',
+			'Multi-tenant SaaS platform for law firms – handled the AWS infrastructure, containers and deployment pipeline across its microservices.',
 		stack: ['AWS', 'SvelteKit', 'CI/CD']
 	},
 	{
 		title: 'Enrollment Management System',
 		org: 'Seaversity',
-		role: 'Full-stack',
+		role: 'Full-stack + DevOps',
 		summary:
-			'Course enrollment and admin platform for vocational/maritime training providers – course catalog, scheduling, payments, and an admin console for managing training programs end to end. Built once, deployed per institution.',
+			'Course enrollment and admin platform for vocational/maritime training providers – course catalog, scheduling, payments, and an admin console for managing training programs end to end. I set up its deployments, email and updates for each institution.',
 		stack: ['Nuxt', 'NestJS', 'PostgreSQL'],
 		image: enrollmentSystem,
 		variants: ['MTI', 'PMMA', 'STI', 'USMC', 'STIA']
@@ -120,8 +120,8 @@ export const personalProjects: Project[] = [
 		featured: true,
 		role: 'Full-stack',
 		summary:
-			'Multi-tenant attendance platform built from scratch – Discord and Telegram bots for clock-in/out, a SvelteKit dashboard and admin panel, and an Elysia + PostgreSQL API underneath.',
-		stack: ['SvelteKit', 'Elysia', 'PostgreSQL'],
+			'Multi-tenant attendance platform built from scratch, installable as a phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
+		stack: ['Rust', 'PostgreSQL', 'PWA'],
 		image: aumDashboard
 	},
 	{
@@ -131,7 +131,8 @@ export const personalProjects: Project[] = [
 		summary:
 			'Cross-platform, self-hosted NVR – a single static Go daemon replacing fragile Python glue: process supervision, motion/sound-gated recording, and a browser-based control panel.',
 		stack: ['Go', 'Embedded panel', 'Cross-platform'],
-		image: homenvrStatus
+		image: homenvrStatus,
+		link: 'https://github.com/ric-dg/homenvr'
 	},
 	{
 		title: 'TofuStack',

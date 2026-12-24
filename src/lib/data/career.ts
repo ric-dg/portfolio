@@ -28,7 +28,8 @@ export const jobs: Job[] = [
 		org: 'Seaversity',
 		role: 'Chief Technology Officer',
 		period: 'Apr 2021 – Mar 2025',
-		summary: 'Ran technical operations: servers on-premises and on AWS, CI/CD, and automation.'
+		summary:
+			'Ran technical operations: servers on-premises and on AWS, containers, deployments, and automation.'
 	},
 	{
 		org: 'PCI Tech Center (Philippine Cyber Institute)',
