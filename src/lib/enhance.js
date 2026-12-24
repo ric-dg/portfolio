@@ -61,6 +61,61 @@ if (navigator.clipboard) {
 	};
 }
 
+// Spam check for the contact form (Cloudflare Turnstile). It loads when someone
+// starts on the form, and stays invisible unless it needs a click.
+const form = /** @type {HTMLFormElement} */ ($('contact-form'));
+let passed = false;
+let waiting = false;
+/** @type {string | undefined} */
+let widget;
+
+/** @param {string} text */
+const say = (text) => ($('sending').textContent = text);
+const checkFailed = () => {
+	if (waiting) say('The spam check did not work. Please use the email address above.');
+	waiting = false;
+};
+const loadCheck = () => {
+	form.removeEventListener('focusin', loadCheck);
+	if (document.getElementById('turnstile')) return;
+	const script = document.createElement('script');
+	script.id = 'turnstile';
+	script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+	script.onload = () => {
+		const box = $('human');
+		widget = window.turnstile.render(box, {
+			sitekey: box.dataset.sitekey,
+			appearance: 'interaction-only',
+			callback: () => {
+				passed = true;
+				if (waiting) form.requestSubmit();
+			},
+			'expired-callback': () => (passed = false),
+			'error-callback': checkFailed
+		});
+	};
+	script.onerror = () => {
+		script.remove();
+		checkFailed();
+	};
+	document.head.append(script);
+};
+form.addEventListener('focusin', loadCheck);
+form.addEventListener('submit', (event) => {
+	say('Sending…');
+	waiting = !passed;
+	if (passed) return;
+	event.preventDefault();
+	loadCheck();
+});
+// Coming back with the Back button: a check only works for one message.
+addEventListener('pageshow', (event) => {
+	if (!event.persisted) return;
+	say('');
+	passed = waiting = false;
+	if (widget) window.turnstile.reset(widget);
+});
+
 // Counts one visit per browser session. If the counter API is unavailable the
 // widget stays hidden, so it never shows a made-up number.
 try {

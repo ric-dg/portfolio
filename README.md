@@ -54,8 +54,9 @@ To connect it, once, in the Cloudflare dashboard:
 
 ## Contact form
 
-A plain HTML form that needs no JavaScript. It posts to `contactForm` in `site.ts`, a small Cloudflare
-Worker that emails the message and sends the visitor back to the page. The Worker is shared with
+A plain HTML form that posts to `contactForm` in `site.ts`: a small Cloudflare Worker that emails the
+message and sends the visitor back to the page. Cloudflare Turnstile checks for bots, and `enhance.js`
+loads it only when someone starts on the form. The Worker is shared with
 [svnts.xyz](https://svnts.xyz); its source is `workers/contact` in the svnts-portfolio repo.
 
 ## Checking, building, deploying

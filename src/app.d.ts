@@ -11,6 +11,14 @@ declare global {
 
 	// Injected at build time via vite.config.ts's `define`.
 	const __BUILD_DATE__: string;
+
+	interface Window {
+		/** Cloudflare Turnstile, loaded by enhance.js. */
+		turnstile: {
+			render(box: HTMLElement, options: Record<string, unknown>): string;
+			reset(widget: string): void;
+		};
+	}
 }
 
 export {};

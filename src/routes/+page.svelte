@@ -152,7 +152,7 @@
 				Your message was not sent. Go back to get your text, then try again in a minute or use the
 				email address above.
 			</p>
-			<form action={site.contactForm} method="post">
+			<form id="contact-form" action={site.contactForm} method="post">
 				<label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
 				<label>
 					Email <input name="email" type="email" autocomplete="email" maxlength="200" required />
@@ -163,7 +163,15 @@
 				</label>
 				<!-- Bots fill this in; people never see it. -->
 				<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
-				<button class="button">Send message</button>
+				<!-- enhance.js puts the spam check here once someone starts on the form. -->
+				<div id="human" class="wide" data-sitekey={site.turnstileKey}></div>
+				<p class="wide">
+					<button class="button">Send message</button>
+					<span id="sending" role="status"></span>
+				</p>
+				<noscript>
+					The spam check needs JavaScript. Without it, please write to the email address above.
+				</noscript>
 			</form>
 		</Section>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->

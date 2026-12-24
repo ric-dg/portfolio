@@ -12,7 +12,9 @@ export const site = {
 	// Google Drive file. Upload a new version there and this link stays the same.
 	cv: 'https://drive.google.com/uc?export=download&id=1TfHAEhw9ZozDDdmFpJX2abATWAX4h5a3',
 	// Emails the message to me. Source: workers/contact in the svnts-portfolio repo.
-	contactForm: 'https://contact.svnts.xyz/'
+	contactForm: 'https://contact.svnts.xyz/',
+	/** Public half of the Cloudflare Turnstile widget that keeps bots out of the form. */
+	turnstileKey: '0x4AAAAAAG_V64vu3aBJyx_X'
 };
 
 /** Page sections, in order. Drives the taskbar. */
