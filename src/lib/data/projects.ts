@@ -22,7 +22,7 @@ export const workProjects: Project[] = [
 		org: 'IFELSE',
 		role: 'Full-stack + cloud',
 		summary:
-			'Wallet, trading and staking platform, now moving from custodial to MPC wallets. I plan the architecture with the technical lead, build and debug the API and web apps, and run the AWS infrastructure, containers and deployments.',
+			'Wallet, trading and staking platform, now moving from custodial to MPC wallets. I plan the architecture with the technical lead, build and debug the API and web apps – including push notifications, offline screens and app store releases – and run the AWS infrastructure and deployments.',
 		stack: ['NestJS', 'SvelteKit', 'PostgreSQL', 'AWS ECS']
 	},
 	{
@@ -48,16 +48,16 @@ export const workProjects: Project[] = [
 		org: 'IFELSE',
 		role: 'Planning, full-stack + cloud',
 		summary:
-			'Multi-tenant platform that connects HR and task data with AI agents – workload assessment, timesheet analysis, and automated productivity reports. Planned with the technical lead; I help build and debug it, and run its servers and deployments.',
-		stack: ['NestJS', 'OpenAI', 'RabbitMQ']
+			'Multi-tenant platform where AI agents read HR and Jira data to assess workload, estimate tasks and report on each day. I rebuilt its containers and production deployment, keep its packages secure, and help plan, build and debug it.',
+		stack: ['NestJS', 'Next.js', 'LangGraph', 'RabbitMQ']
 	},
 	{
 		title: 'Digi-job — talent and hiring platform',
 		org: 'IFELSE',
 		role: 'Planning, full-stack + cloud',
 		summary:
-			'Microservices platform that takes professionals from resume to signed contract, with separate portals for clients, talent and admins. Planned with the technical lead; I help build and debug it, and run its servers and deployments.',
-		stack: ['NestJS', 'Next.js', 'RabbitMQ']
+			'Microservices platform that takes professionals from resume to signed contract, with AI resume parsing and separate portals for clients, talent and admins. I overhauled the builds and deployments of its services and portals, and help plan, build and debug it.',
+		stack: ['NestJS', 'Next.js', 'RabbitMQ', 'AWS ECS']
 	},
 	{
 		title: 'Lexphere — SaaS for law firms',
