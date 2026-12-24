@@ -31,13 +31,13 @@ export const jobs: Job[] = [
 		summary: 'Ran technical operations: servers on-premises and on AWS, CI/CD, and automation.'
 	},
 	{
-		org: 'PCI Tech Center',
+		org: 'PCI Tech Center (Philippine Cyber Institute)',
 		role: 'DevOps Engineer / Consultant',
 		period: 'Dec 2021 – Jun 2022',
 		summary: 'Set up AWS infrastructure for new clients.'
 	},
 	{
-		org: 'Philippine Cyber Institute',
+		org: 'PCI Tech Center (Philippine Cyber Institute)',
 		role: 'Software, Game and DevOps Engineer',
 		period: 'Aug 2018 – Apr 2021',
 		summary: 'Moved the company’s web apps to AWS, and built games, VR and AR in Unity3D.'
