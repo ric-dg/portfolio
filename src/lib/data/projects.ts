@@ -116,11 +116,11 @@ export const workProjects: Project[] = [
 
 export const personalProjects: Project[] = [
 	{
-		title: 'AUM Attendance System',
+		title: 'Attendance System — used by AUM',
 		featured: true,
 		role: 'Full-stack',
 		summary:
-			'Multi-tenant attendance platform built from scratch, installable as a phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
+			'My own multi-tenant attendance platform, built from scratch and used by AUM, installable as a phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
 		stack: ['Rust', 'PostgreSQL', 'PWA'],
 		image: aumDashboard
 	},
