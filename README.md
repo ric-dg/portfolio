@@ -52,6 +52,12 @@ To connect it, once, in the Cloudflare dashboard:
 3. In the Pages project, add a D1 binding named `DB` that points to it.
 4. Deploy again.
 
+## Contact form
+
+A plain HTML form that needs no JavaScript. It posts to `contactForm` in `site.ts`, a small Cloudflare
+Worker that emails the message and sends the visitor back to the page. The Worker is shared with
+[svnts.xyz](https://svnts.xyz); its source is `workers/contact` in the svnts-portfolio repo.
+
 ## Checking, building, deploying
 
 ```sh

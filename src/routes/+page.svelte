@@ -147,6 +147,24 @@
 				<a class="button" href={site.cv}>Download CV</a>
 				<span id="copied" role="status"></span>
 			</p>
+			<p id="message-sent" class="result" role="status">Thanks! Your message was sent.</p>
+			<p id="message-failed" class="result" role="alert">
+				Your message was not sent. Go back to get your text, then try again in a minute or use the
+				email address above.
+			</p>
+			<form action={site.contactForm} method="post">
+				<label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
+				<label>
+					Email <input name="email" type="email" autocomplete="email" maxlength="200" required />
+				</label>
+				<label class="wide">
+					Message <textarea name="message" rows="5" minlength="10" maxlength="5000" required
+					></textarea>
+				</label>
+				<!-- Bots fill this in; people never see it. -->
+				<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+				<button class="button">Send message</button>
+			</form>
 		</Section>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</main>
@@ -220,7 +238,53 @@
 		gap: 0.75rem;
 	}
 
+	form {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 44rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.25rem;
+		font-weight: 700;
+	}
+
+	:is(input, textarea) {
+		width: 100%;
+		padding: 0.5rem;
+		border: 1px solid light-dark(#4f77a3, #7088bd);
+		background: var(--bg);
+		color: var(--fg);
+		font: 1rem var(--font-ui);
+		resize: vertical;
+	}
+
+	form .button {
+		justify-self: start;
+	}
+
+	/* The form service sends visitors back to one of these. */
+	.result {
+		display: none;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--border);
+		background: var(--face);
+	}
+
+	.result:target {
+		display: block;
+	}
+
 	@media (min-width: 40rem) {
+		form {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.wide {
+			grid-column: 1 / -1;
+		}
+
 		.skills {
 			grid-template-columns: 1fr 1fr;
 		}

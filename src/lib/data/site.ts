@@ -10,7 +10,9 @@ export const site = {
 	linkedin: 'https://www.linkedin.com/in/deguzmanricardo016/',
 	source: 'https://github.com/ric-dg/portfolio',
 	// Google Drive file. Upload a new version there and this link stays the same.
-	cv: 'https://drive.google.com/uc?export=download&id=1TfHAEhw9ZozDDdmFpJX2abATWAX4h5a3'
+	cv: 'https://drive.google.com/uc?export=download&id=1TfHAEhw9ZozDDdmFpJX2abATWAX4h5a3',
+	// Emails the message to me. Source: workers/contact in the svnts-portfolio repo.
+	contactForm: 'https://contact.svnts.xyz/'
 };
 
 /** Page sections, in order. Drives the taskbar. */
