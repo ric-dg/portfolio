@@ -14,6 +14,8 @@ export interface Project {
 	/** NDA-safe screenshot, imported with `?w=1280;640&enhanced`. */
 	image?: Picture;
 	link?: string;
+	/** Path of a longer page about the project on this site. */
+	caseStudy?: string;
 	/** Organizations running their own deployment of the same product. */
 	variants?: string[];
 	/** Short status line, e.g. a client site that has since gone offline. */

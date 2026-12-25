@@ -35,7 +35,8 @@ export const workProjects: Project[] = [
 		kind: 'Infrastructure',
 		summary:
 			'Ran and improved the infrastructure behind IFELSE’s products, on AWS and on our own servers: deployments, networking, databases, backups, monitoring and costs, from development to production.',
-		stack: ['AWS', 'Dokploy', 'Incus', 'Tailscale', 'Cloudflare', 'GitHub Actions']
+		stack: ['AWS', 'Dokploy', 'Incus', 'Tailscale', 'Cloudflare', 'GitHub Actions'],
+		caseStudy: '/ifelse-infrastructure'
 	},
 	{
 		title: 'LG OTA Platform — AWS cloud migration & CI/CD',

@@ -1,7 +1,7 @@
 # Portfolio of Ricardo De Guzman Jr.
 
 Live at [ric.svnts.xyz](https://ric.svnts.xyz/). A Windows XP-era homepage, built the modern way:
-SvelteKit and TypeScript, prerendered to one static HTML file. No framework runtime, web fonts or
+SvelteKit and TypeScript, prerendered to static HTML. No framework runtime, web fonts or
 third-party requests reach the visitor.
 
 ## Developing
@@ -21,7 +21,7 @@ All content except the About text lives in `src/lib/data/`:
 | `career.ts`   | Experience and skills. Keep in step with the CV.      |
 | `site.ts`     | Name, links, page sections, teammates' webring.       |
 
-The About text is in `src/routes/+page.svelte`.
+The About text is in `src/routes/+page.svelte`, and the case study in `src/routes/ifelse-infrastructure/`.
 
 The CV is a PDF on Google Drive, not in this repo. To update it, open the file in Drive, choose
 **File information > Manage versions > Upload new version**. The link stays the same, so the site

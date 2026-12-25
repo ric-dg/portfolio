@@ -15,6 +15,10 @@
 	<p class="role">Deployed for {project.variants.join(', ')}</p>
 {/if}
 {#if project.note}<p class="role">{project.note}</p>{/if}
+{#if project.caseStudy}
+	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- plain link, no client router -->
+	<p><a href={project.caseStudy}>Read the case study</a></p>
+{/if}
 {#if project.link}
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- always an external URL -->
 	<p><a href={project.link}>Open {project.title}</a></p>
