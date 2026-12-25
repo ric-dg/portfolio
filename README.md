@@ -15,11 +15,11 @@ bun run dev -- --open
 
 All content except the About text lives in `src/lib/data/`:
 
-| File          | Holds                                                   |
-| ------------- | ------------------------------------------------------- |
+| File          | Holds                                                 |
+| ------------- | ----------------------------------------------------- |
 | `projects.ts` | Work and personal projects. `featured` = a full card. |
-| `career.ts`   | Experience and skills. Keep in step with the CV.        |
-| `site.ts`     | Name, links, page sections, teammates' webring.         |
+| `career.ts`   | Experience and skills. Keep in step with the CV.      |
+| `site.ts`     | Name, links, page sections, teammates' webring.       |
 
 The About text is in `src/routes/+page.svelte`.
 
