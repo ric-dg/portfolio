@@ -61,6 +61,19 @@ if (navigator.clipboard) {
 	};
 }
 
+// The "NEW!" sticker blinks once its button is on screen.
+const sticker = new IntersectionObserver(
+	(entries) => {
+		for (const { isIntersecting, target } of entries) {
+			if (!isIntersecting) continue;
+			target.toggleAttribute('data-seen', true);
+			sticker.unobserve(target);
+		}
+	},
+	{ threshold: 1 }
+);
+for (const link of document.querySelectorAll('[data-case]')) sticker.observe(link);
+
 // The folder lists: click a column to sort by it, click again to turn it around.
 for (const folder of document.querySelectorAll('[data-explorer]')) {
 	/** @param {string} selector */
