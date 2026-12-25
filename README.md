@@ -17,7 +17,7 @@ All content except the About text lives in `src/lib/data/`:
 
 | File          | Holds                                                   |
 | ------------- | ------------------------------------------------------- |
-| `projects.ts` | Client and personal projects. `featured` = a full card. |
+| `projects.ts` | Work and personal projects. `featured` = a full card. |
 | `career.ts`   | Experience and skills. Keep in step with the CV.        |
 | `site.ts`     | Name, links, page sections, teammates' webring.         |
 

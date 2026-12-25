@@ -128,16 +128,16 @@
 
 		<Section
 			id="work"
-			heading="Client work"
-			note="A selection. A lot of client work stays off this page under NDA, and I am happy to walk through more in a call."
+			heading="Selected work"
+			note="Products I have worked on in my full-time and contract jobs. A lot stays off this page under NDA, and I am happy to walk through more in a call."
 		>
-			<ProjectList projects={workProjects} more="More client work" />
+			<ProjectList projects={workProjects} more="More work" />
 		</Section>
 
 		<Section
 			id="projects"
 			heading="Personal projects"
-			note="Built and maintained on my own time, outside client work."
+			note="Built and maintained on my own time, outside my jobs."
 		>
 			<ProjectList projects={personalProjects} more="More personal projects" />
 		</Section>

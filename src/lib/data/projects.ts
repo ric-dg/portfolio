@@ -3,7 +3,7 @@ import enrollmentSystem from '$lib/assets/projects/enrollment-system.png?w=1280;
 import aumDashboard from '$lib/assets/projects/aum-dashboard.png?w=1280;640&enhanced';
 import homenvrStatus from '$lib/assets/projects/homenvr-status.png?w=1280;640&enhanced';
 
-// Client work and personal projects stay in separate lists so hobby projects
+// Work from my jobs and personal projects stay in separate lists so hobby projects
 // never dilute the professional track record. `featured` decides which ones get
 // a full card; the rest are rows in the details list. Order here = order on page.
 export const workProjects: Project[] = [
@@ -116,11 +116,11 @@ export const workProjects: Project[] = [
 
 export const personalProjects: Project[] = [
 	{
-		title: 'Attendance System — used by AUM',
+		title: 'Attendance System — used by KargaX AUM',
 		featured: true,
 		role: 'Full-stack',
 		summary:
-			'My own white-label attendance platform, built from scratch and used by AUM. Each organization gets its own branding and rules, in an installable phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
+			'My own white-label attendance platform, built from scratch and used by KargaX AUM. Each organization gets its own branding and rules, in an installable phone app – clock-in rules, leave, overtime and reports. Started in TypeScript with chat bots, then rewritten in Rust as one program for the API and the web pages.',
 		stack: ['Rust', 'PostgreSQL', 'PWA'],
 		image: aumDashboard
 	},
