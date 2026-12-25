@@ -40,6 +40,7 @@
 		<div class="intro">
 			<h1>{site.name}</h1>
 			<p class="roles">Web developer, DevOps and cloud engineer</p>
+			{#if site.openToWork}<p><a class="open" href="#contact">Open to work</a></p>{/if}
 			<p>
 				I build applications end to end: the pages people click through, and the systems and
 				infrastructure that keep them running.
@@ -140,6 +141,27 @@
 
 	.roles {
 		font: 700 clamp(1.1rem, 1rem + 0.6vw, 1.4rem) / 1.3 var(--font-title);
+	}
+
+	/* A notification balloon, as the system tray used to show. */
+	.open {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.3rem 0.75rem;
+		border: 1px solid #000;
+		border-radius: 7px;
+		background: #ffffe1;
+		color: #000;
+		font-weight: 700;
+	}
+
+	.open::before {
+		content: '';
+		width: 0.625rem;
+		height: 0.625rem;
+		border-radius: 50%;
+		background: #3c9a3c;
 	}
 
 	.actions {

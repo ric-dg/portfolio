@@ -99,6 +99,15 @@
 
 		<Section heading="Experience">
 			<ol class="jobs">
+				{#if site.openToWork}
+					<li class="open">
+						<p class="period">Now</p>
+						<div>
+							<h3>Open to work</h3>
+							<p>Looking for my next team. <a href="#contact">Send me a message</a>.</p>
+						</div>
+					</li>
+				{/if}
 				{#each jobs as job (job.period)}
 					<li class:current={job.current}>
 						<p class="period">{job.period}</p>
@@ -108,6 +117,12 @@
 						</div>
 					</li>
 				{/each}
+				<li>
+					<p class="period">The start</p>
+					<div>
+						<h3>BS Computer Science, EARIST</h3>
+					</div>
+				</li>
 			</ol>
 		</Section>
 
@@ -207,14 +222,44 @@
 	}
 
 	.jobs {
-		display: grid;
-		gap: var(--space-2);
 		max-width: 54rem;
 	}
 
+	/* A timeline: each entry draws its own dot and the line down to the next. */
 	.jobs li {
+		position: relative;
 		display: grid;
 		gap: 0 var(--space-3);
+		padding: 0 0 var(--space-2) 1.75rem;
+	}
+
+	.jobs li::before {
+		content: '';
+		position: absolute;
+		top: 0.375rem;
+		left: 0;
+		z-index: 1;
+		width: 0.75rem;
+		height: 0.75rem;
+		border: 2px solid var(--luna-lit);
+		border-radius: 50%;
+		background: var(--bg);
+	}
+
+	.jobs li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset: 0.75rem auto -0.375rem calc(0.375rem - 1px);
+		border-left: 2px solid var(--luna-lit);
+	}
+
+	.jobs .current::before {
+		background: var(--luna-lit);
+	}
+
+	.jobs .open::before {
+		border-color: #3c9a3c;
+		background: #3c9a3c;
 	}
 
 	.jobs div p,
@@ -223,7 +268,7 @@
 		font-size: 0.9375rem;
 	}
 
-	.current .period {
+	:is(.current, .open) .period {
 		color: var(--heading);
 		font-weight: 700;
 	}

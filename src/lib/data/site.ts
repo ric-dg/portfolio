@@ -9,6 +9,8 @@ export const site = {
 	github: 'https://github.com/ric-dg',
 	linkedin: 'https://www.linkedin.com/in/deguzmanricardo016/',
 	source: 'https://github.com/ric-dg/portfolio',
+	/** Shows "Open to work" at the top and in Experience. */
+	openToWork: true,
 	// Google Drive file. Upload a new version there and this link stays the same.
 	cv: 'https://drive.google.com/uc?export=download&id=1TfHAEhw9ZozDDdmFpJX2abATWAX4h5a3',
 	// Emails the message to me. Source: workers/contact in the svnts-portfolio repo.
