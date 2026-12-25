@@ -5,6 +5,8 @@ export interface Project {
 	/** Company the work was done for. Omitted on personal projects. */
 	org?: string;
 	role: string;
+	/** The Type column in the folder list. */
+	kind: 'Web platform' | 'Robotics' | 'Infrastructure' | 'Software' | 'Games';
 	summary: string;
 	stack: string[];
 	/** Shown as a full card instead of a row in the details list. */

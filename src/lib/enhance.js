@@ -61,6 +61,61 @@ if (navigator.clipboard) {
 	};
 }
 
+// The folder lists: click a column to sort by it, click again to turn it around.
+for (const folder of document.querySelectorAll('[data-explorer]')) {
+	/** @param {string} selector */
+	const find = (selector) => /** @type {HTMLElement} */ (folder.querySelector(selector));
+	const head = find('[data-head]');
+	const list = find('[data-rows]');
+	const grouped = /** @type {HTMLInputElement} */ (find('[data-group] input'));
+	const rows = /** @type {HTMLElement[]} */ ([...list.children]);
+	const buttons = [...head.querySelectorAll('button')];
+	let by = '';
+	let down = false;
+
+	const arrange = () => {
+		/** @param {HTMLElement} row @param {string} key */
+		const value = (row, key) => row.dataset[key] ?? '';
+		const sorted = rows.toSorted(
+			(a, b) =>
+				value(a, by).localeCompare(value(b, by)) * (down ? -1 : 1) ||
+				value(a, 'name').localeCompare(value(b, 'name'))
+		);
+		/** @type {HTMLElement[]} */
+		const items = [];
+		let last = '';
+		for (const row of sorted) {
+			const name = by === 'name' ? value(row, by)[0].toUpperCase() : value(row, by);
+			if (grouped.checked && name !== last) {
+				last = name;
+				items.push(Object.assign(document.createElement('h4'), { textContent: name }));
+			}
+			items.push(row);
+		}
+		list.replaceChildren(...items);
+		head.toggleAttribute('data-down', down);
+		let column = '';
+		for (const button of buttons) {
+			button.ariaPressed = String(button.dataset.by === by);
+			if (button.dataset.by === by) column = button.textContent?.toLowerCase() ?? '';
+		}
+		find('[data-status]').textContent =
+			`${rows.length} objects, by ${column}${down ? ', reversed' : ''}`;
+	};
+	for (const button of buttons) {
+		button.onclick = () => {
+			down = by === button.dataset.by && !down;
+			by = button.dataset.by ?? '';
+			arrange();
+		};
+	}
+	grouped.onchange = () => {
+		by ||= 'kind';
+		arrange();
+	};
+	head.hidden = find('[data-group]').hidden = false;
+}
+
 // Spam check for the contact form (Cloudflare Turnstile). It loads when someone
 // starts on the form, and stays invisible unless it needs a click.
 const form = /** @type {HTMLFormElement} */ ($('contact-form'));

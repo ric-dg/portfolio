@@ -6,7 +6,8 @@ export const jobs: Job[] = [
 		org: 'KargaX',
 		role: 'Head of Product',
 		period: 'May 2026 – now',
-		summary: 'Moving logistics operations off spreadsheets and onto automated internal systems.',
+		summary:
+			'Moving logistics operations off spreadsheets and onto automated internal systems, and running the cloud infrastructure behind them.',
 		current: true
 	},
 	{
@@ -14,7 +15,7 @@ export const jobs: Job[] = [
 		role: 'Senior Full-Stack Developer',
 		period: 'Jun 2025 – Dec 2026',
 		summary:
-			'Architecture support across flagship products and global clients, including LG’s OTA platform, plus private cloud infrastructure.'
+			'Architecture support across flagship products and global clients, including LG’s OTA platform. Ran the cloud and on-premises infrastructure behind the company’s products.'
 	},
 	{
 		org: 'IFELSE Philippines',
