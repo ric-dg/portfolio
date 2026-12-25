@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Section from '$lib/components/Section.svelte';
+	import Taskbar from '$lib/components/Taskbar.svelte';
 	import Window from '$lib/components/Window.svelte';
+	import closeScript from '$lib/close.js?raw';
 	import { site } from '$lib/data/site';
 
 	const title = 'Case study: cleaning up a company’s cloud';
@@ -23,7 +25,7 @@
 <main>
 	<!-- eslint-disable svelte/no-navigation-without-resolve -- plain links, no client router -->
 	<p><a href="/#work">Back to my work</a></p>
-	<Window title="IFELSE">
+	<Window title="IFELSE" close="/#work">
 		<article>
 			<header>
 				<h1>{title}</h1>
@@ -91,6 +93,9 @@
 	</Window>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </main>
+<Taskbar home="/" />
+<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own code, inlined at build time -->
+{@html `<script type="module">${closeScript}<` + '/script>'}
 
 <style>
 	main {

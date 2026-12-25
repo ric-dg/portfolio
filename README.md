@@ -19,6 +19,7 @@ All content except the About text lives in `src/lib/data/`:
 | ------------- | ----------------------------------------------------- |
 | `projects.ts` | Work and personal projects. `featured` = a full card. |
 | `career.ts`   | Experience and skills. Keep in step with the CV.      |
+| `news.ts`     | The "What's new" list in the side pane.               |
 | `site.ts`     | Name, links, page sections, teammates' webring.       |
 
 The About text is in `src/routes/+page.svelte`, and the case study in `src/routes/ifelse-infrastructure/`.

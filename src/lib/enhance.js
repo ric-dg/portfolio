@@ -1,50 +1,5 @@
-const root = document.documentElement;
 /** @param {string} id */
 const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
-
-const store = {
-	/** @param {string} key */
-	get(key) {
-		try {
-			return localStorage.getItem(key);
-		} catch {
-			return null;
-		}
-	},
-	/** @param {string} key @param {string} value */
-	set(key, value) {
-		try {
-			localStorage.setItem(key, value);
-		} catch {
-			return;
-		}
-	}
-};
-
-const themes = ['', 'light', 'dark'];
-const themeButton = $('theme');
-const showTheme = () => {
-	const name = root.dataset.theme || 'auto';
-	themeButton.textContent = name;
-	themeButton.ariaLabel = `Color theme: ${name}`;
-};
-themeButton.onclick = () => {
-	const next = themes[(themes.indexOf(root.dataset.theme ?? '') + 1) % themes.length];
-	root.dataset.theme = next;
-	store.set('theme', next);
-	showTheme();
-};
-showTheme();
-themeButton.hidden = false;
-
-const clock = $('clock');
-const manila = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: 'Asia/Manila' });
-const tick = () => {
-	clock.textContent = manila.format();
-	setTimeout(tick, 60000 - (Date.now() % 60000));
-};
-tick();
-clock.hidden = false;
 
 if (navigator.clipboard) {
 	const copy = $('copy');
@@ -61,18 +16,26 @@ if (navigator.clipboard) {
 	};
 }
 
-// The "NEW!" sticker blinks once its button is on screen.
+// The "NEW!" sticker blinks each time its button comes on screen, and on hover.
+/** @param {Element} link */
+const blink = (link) => {
+	link.removeAttribute('data-blink');
+	link.getBoundingClientRect(); // Without a layout in between, the animation would not restart.
+	link.setAttribute('data-blink', '');
+};
 const sticker = new IntersectionObserver(
 	(entries) => {
-		for (const { isIntersecting, target } of entries) {
-			if (!isIntersecting) continue;
-			target.toggleAttribute('data-seen', true);
-			sticker.unobserve(target);
+		for (const { intersectionRatio, target } of entries) {
+			if (!intersectionRatio) target.removeAttribute('data-blink');
+			else if (intersectionRatio > 0.9 && !target.hasAttribute('data-blink')) blink(target);
 		}
 	},
-	{ threshold: 1 }
+	{ threshold: [0, 0.95] }
 );
-for (const link of document.querySelectorAll('[data-case]')) sticker.observe(link);
+for (const link of document.querySelectorAll('[data-case]')) {
+	sticker.observe(link);
+	link.addEventListener('pointerenter', () => blink(link));
+}
 
 // The folder lists: click a column to sort by it, click again to turn it around.
 for (const folder of document.querySelectorAll('[data-explorer]')) {

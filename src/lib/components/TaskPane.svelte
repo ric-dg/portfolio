@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { news } from '$lib/data/news';
 	import { site } from '$lib/data/site';
+
+	const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 </script>
 
 <aside aria-label="Quick facts">
@@ -13,6 +16,19 @@
 				<dd>2015: games, then web, then cloud</dd>
 				<dt>Studied</dt>
 				<dd>BS Computer Science, EARIST</dd>
+			</dl>
+		</details>
+		<details open>
+			<summary>What’s new</summary>
+			<dl>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- plain links, no client router -->
+				{#each news as { date, text, link } (text)}
+					<dt><time datetime={date}>{day.format(new Date(date))}</time></dt>
+					<dd>
+						{#if link}<a href={link}>{text}</a>{:else}{text}{/if}
+					</dd>
+				{/each}
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</dl>
 		</details>
 		<details open>
@@ -107,7 +123,8 @@
 		}
 	}
 
-	@media (min-width: 64rem) {
+	/* Stays in view only where all of it fits above the taskbar. */
+	@media (min-width: 64rem) and (min-height: 50rem) {
 		.stick {
 			position: sticky;
 			top: var(--space-2);

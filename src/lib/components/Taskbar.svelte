@@ -1,17 +1,24 @@
 <script lang="ts">
 	import { sections } from '$lib/data/site';
+	import script from '$lib/taskbar.js?raw';
+
+	/** Where the sections are: empty on the home page, '/' on other pages. */
+	let { home = '' }: { home?: string } = $props();
 </script>
 
 <nav aria-label="Sections">
 	<a class="start" href="#top">Top</a>
 	{#each sections as { id, label } (id)}
-		<a href="#{id}">{label}</a>
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- plain link, no client router -->
+		<a href="{home}#{id}">{label}</a>
 	{/each}
 	<div class="tray">
-		<button id="theme" type="button" hidden></button>
+		<button id="theme" type="button" aria-label="Color theme" hidden></button>
 		<time id="clock" title="Time in Manila" hidden></time>
 	</div>
 </nav>
+<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own code, inlined at build time -->
+{@html `<script type="module">${script}<` + '/script>'}
 
 <style>
 	/* Room at the end of the page for the bar that covers it. */
@@ -90,6 +97,7 @@
 		min-width: 2.9rem;
 		padding-inline: 0.5rem;
 		border: 0;
+		text-transform: capitalize;
 		background: none;
 		color: inherit;
 	}

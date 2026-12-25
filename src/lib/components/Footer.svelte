@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { site, webring } from '$lib/data/site';
+
+	const badge = `<a href="${site.url}"><img src="${site.url}badge.png" width="88" height="31" alt="Ricardo De Guzman Jr."></a>`;
 </script>
 
 <footer>
@@ -16,6 +18,13 @@
 		{/each}
 	</p>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	<details id="badge">
+		<summary>
+			<img src="/badge.png" width="88" height="31" alt="My badge" loading="lazy" /> Link to me
+		</summary>
+		<p>Copy this to your site:</p>
+		<code>{badge}</code>
+	</details>
 	<p id="counter" hidden>Visits since December 2026 <output id="visits"></output></p>
 	<p class="legal">
 		&copy; {__BUILD_DATE__.slice(0, 4)}
@@ -70,6 +79,31 @@
 	}
 	.any {
 		background: var(--luna-deep);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		color: var(--link);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	code {
+		display: block;
+		max-width: 30rem;
+		padding: 0.5rem;
+		border: 2px inset var(--border);
+		background: var(--panel);
+		font: 0.8125rem/1.5 var(--font-mono);
+		overflow-wrap: anywhere;
+		user-select: all;
 	}
 
 	.ring {

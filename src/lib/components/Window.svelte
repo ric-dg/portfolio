@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	let { title, children }: { title: string; children: Snippet } = $props();
+	/** `close`: where the X leads. Without it, the X is only decoration. */
+	let { title, close, children }: { title: string; close?: string; children: Snippet } = $props();
 </script>
 
 <div class="window">
@@ -13,6 +14,10 @@
 			<rect x="40.5" y=".5" width="17" height="17" rx="3" class="close" />
 			<path d="M5 13h6M25 5h8v8h-8zM25 6h8M45 5l8 8M53 5l-8 8" />
 		</svg>
+		{#if close}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- plain link, no client router -->
+			<a id="close" href={close} title="Close (Esc)" aria-label="Close"></a>
+		{/if}
 	</p>
 	{@render children()}
 </div>
@@ -27,7 +32,24 @@
 		box-shadow: 4px 6px 0 rgb(0 20 60 / 25%);
 	}
 
+	/* Covers the drawn X, with room around it for a finger. */
+	a {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 2rem;
+	}
+
+	a:hover {
+		background: rgb(255 255 255 / 25%);
+	}
+
+	a:focus-visible {
+		outline-color: #fff;
+		outline-offset: -3px;
+	}
+
 	.bar {
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;

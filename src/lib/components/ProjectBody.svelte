@@ -90,10 +90,10 @@
 		text-transform: uppercase;
 	}
 
-	/* enhance.js adds data-seen when the button scrolls into view. Blinks for
+	/* enhance.js adds data-blink when the button comes on screen, and on hover. Blinks for
 	   under 5 seconds, then stays on (WCAG 2.2.2). */
 	@media (prefers-reduced-motion: no-preference) {
-		.case:global([data-seen]) b {
+		.case:global([data-blink]) b {
 			animation: blink 0.9s steps(1) 5;
 		}
 	}
