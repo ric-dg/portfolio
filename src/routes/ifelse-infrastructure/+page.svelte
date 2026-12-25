@@ -3,6 +3,7 @@
 	import Taskbar from '$lib/components/Taskbar.svelte';
 	import Window from '$lib/components/Window.svelte';
 	import closeScript from '$lib/close.js?raw';
+	import windows from '$lib/windows.js?raw';
 	import { site } from '$lib/data/site';
 
 	const title = 'Case study: cleaning up a company’s cloud';
@@ -95,7 +96,9 @@
 </main>
 <Taskbar home="/" />
 <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own code, inlined at build time -->
-{@html `<script type="module">${closeScript}<` + '/script>'}
+{@html `<script type="module">${windows}<` +
+	`/script><script type="module">${closeScript}<` +
+	'/script>'}
 
 <style>
 	main {
@@ -105,6 +108,10 @@
 		max-width: 50rem;
 		margin: var(--space-3) auto var(--space-4);
 		padding-inline: var(--gutter);
+	}
+
+	main:has(:global([data-max])) {
+		max-width: none;
 	}
 
 	article {

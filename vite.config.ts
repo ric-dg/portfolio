@@ -8,7 +8,9 @@ export default defineConfig({
 		// Real "last updated" stamp, set once per build rather than hand-edited -
 		// accurate by construction instead of a manually-maintained date that
 		// silently goes stale.
-		__BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10))
+		__BUILD_DATE__: JSON.stringify(
+			new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Manila' })
+		)
 	},
 	plugins: [
 		// Must run before sveltekit().

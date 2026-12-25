@@ -40,7 +40,9 @@
 		justify-content: space-between;
 		gap: var(--space-2) var(--space-3);
 		padding: var(--space-3) var(--gutter);
-		border-top: 1px solid var(--border);
+		/* The rainbow divider every homepage had. */
+		border-top: 5px solid;
+		border-image: linear-gradient(90deg, #e3342f, #f6993f, #ffe600, #38b24a, #3f7ff0, #8e44ad) 1;
 		background: var(--face);
 		font-size: 0.875rem;
 	}

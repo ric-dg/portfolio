@@ -36,6 +36,11 @@
 		height: 100%;
 	}
 
+	.cards :global(.window[data-min]) {
+		height: auto;
+		align-self: start;
+	}
+
 	article {
 		display: grid;
 		gap: 0.6rem;

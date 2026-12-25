@@ -4,12 +4,16 @@
 	import Marquee from '$lib/components/Marquee.svelte';
 	import ProjectList from '$lib/components/ProjectList.svelte';
 	import Section from '$lib/components/Section.svelte';
+	import BlueScreen from '$lib/components/BlueScreen.svelte';
+	import Window from '$lib/components/Window.svelte';
 	import Taskbar from '$lib/components/Taskbar.svelte';
 	import TaskPane from '$lib/components/TaskPane.svelte';
 	import { jobs, skills } from '$lib/data/career';
 	import { personalProjects, workProjects } from '$lib/data/projects';
 	import { site } from '$lib/data/site';
 	import enhance from '$lib/enhance.js?raw';
+	import secret from '$lib/secret.js?raw';
+	import windows from '$lib/windows.js?raw';
 
 	const ogImage = `${site.url}og-image.png`;
 
@@ -26,6 +30,8 @@
 	// type=module defers the script and keeps its names out of the global scope.
 	const scripts =
 		`<script type="application/ld+json">${person}<` +
+		`/script><script type="module">${windows}<` +
+		`/script><script type="module">${secret}<` +
 		`/script><script type="module">${enhance}<` +
 		'/script>';
 </script>
@@ -143,14 +149,26 @@
 		</Section>
 
 		<Section heading="Skills">
-			<dl class="skills">
-				{#each skills as group (group.name)}
-					<div>
-						<dt>{group.name}</dt>
-						<dd>{group.items.join(', ')}</dd>
-					</div>
-				{/each}
-			</dl>
+			<Window title="Skills Properties">
+				<div class="properties">
+					<!-- Plain radio buttons and CSS: "All" is on at first, the rest narrow the list. -->
+					<fieldset class="tabs">
+						<legend>Show</legend>
+						<label><input type="radio" name="skills" checked />All</label>
+						{#each skills as group (group.name)}
+							<label><input type="radio" name="skills" />{group.name}</label>
+						{/each}
+					</fieldset>
+					<dl class="skills">
+						{#each skills as group (group.name)}
+							<div>
+								<dt>{group.name}</dt>
+								<dd>{group.items.join(', ')}</dd>
+							</div>
+						{/each}
+					</dl>
+				</div>
+			</Window>
 		</Section>
 
 		<Section id="contact" heading="Contact" note="Have a system to build, move or untangle?">
@@ -201,6 +219,7 @@
 
 <Footer />
 <Taskbar />
+<BlueScreen />
 
 <style>
 	main {
@@ -273,7 +292,69 @@
 		font-weight: 700;
 	}
 
+	.properties {
+		padding: var(--space-2);
+		background: var(--face);
+	}
+
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 2px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: 0.875rem;
+	}
+
+	/* For screen readers only. */
+	legend,
+	.tabs input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.tabs label {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-height: 2.25rem;
+		padding-inline: 0.75rem;
+		border: 1px solid var(--border);
+		border-bottom: 0;
+		border-radius: 4px 4px 0 0;
+		background: var(--face);
+		cursor: pointer;
+	}
+
+	.tabs label:is(:hover, :has(:checked)) {
+		box-shadow: inset 0 3px 0 #e59700;
+	}
+
+	.tabs label:has(:checked) {
+		background: var(--panel);
+	}
+
+	.tabs label:has(:focus-visible) {
+		outline: 2px solid var(--link);
+		outline-offset: -4px;
+	}
+
+	/* Tab n + 1 shows group n: add a line here when a group is added. */
+	.properties:has(label:nth-of-type(2) :checked) .skills > :not(:nth-child(1)),
+	.properties:has(label:nth-of-type(3) :checked) .skills > :not(:nth-child(2)),
+	.properties:has(label:nth-of-type(4) :checked) .skills > :not(:nth-child(3)),
+	.properties:has(label:nth-of-type(5) :checked) .skills > :not(:nth-child(4)),
+	.properties:has(label:nth-of-type(6) :checked) .skills > :not(:nth-child(5)),
+	.properties:has(label:nth-of-type(7) :checked) .skills > :not(:nth-child(6)) {
+		display: none;
+	}
+
 	.skills {
+		padding: var(--space-2);
+		border: 1px solid var(--border);
+		background: var(--panel);
 		display: grid;
 		gap: var(--space-2) var(--space-3);
 	}
