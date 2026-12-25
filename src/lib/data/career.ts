@@ -12,10 +12,9 @@ export const jobs: Job[] = [
 	{
 		org: 'IFELSE Philippines',
 		role: 'Senior Full-Stack Developer',
-		period: 'Jun 2025 – now',
+		period: 'Jun 2025 – Dec 2026',
 		summary:
-			'Architecture support across flagship products and global clients, including LG’s OTA platform, plus private cloud infrastructure.',
-		current: true
+			'Architecture support across flagship products and global clients, including LG’s OTA platform, plus private cloud infrastructure.'
 	},
 	{
 		org: 'IFELSE Philippines',

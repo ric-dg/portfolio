@@ -61,8 +61,8 @@
 				<p>
 					I have worked across games, web and cloud infrastructure for more than 10 years. Most of
 					that is the part behind the page: accounts and permissions, document uploads, reporting,
-					and the infrastructure that keeps it all running. At IFELSE I co-plan architecture with
-					the CTO and support every developer there.
+					and the infrastructure that keeps it all running. At IFELSE I co-planned architecture with
+					the CTO and supported every developer there.
 				</p>
 				<p>
 					I use AI coding tools every day, with code review, tests and CI checks before anything
