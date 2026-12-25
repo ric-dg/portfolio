@@ -3,6 +3,13 @@ import type { Job, SkillGroup } from '$lib/types';
 // A short version of the CV, which lives on Google Drive. Update them together.
 export const jobs: Job[] = [
 	{
+		org: 'IFELSE Korea',
+		role: 'Senior Full-Stack Developer (part-time)',
+		period: 'From Jan 2027',
+		summary: 'Continuing with IFELSE part-time, on development and infrastructure.',
+		current: true
+	},
+	{
 		org: 'KargaX',
 		role: 'Head of Product',
 		period: 'May 2026 – now',
